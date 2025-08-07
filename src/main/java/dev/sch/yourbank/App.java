@@ -13,8 +13,8 @@ public class App extends Application {
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("Fxml/Login.fxml"));
         Parent root = fxmlLoader.load();
 
-        Scene scene = new Scene(root, 500, 300);
-        scene.getStylesheets().add(BootstrapFX.bootstrapFXStylesheet());
+        Scene scene = new Scene(root, 600, 400);
+//        scene.getStylesheets().add(BootstrapFX.bootstrapFXStylesheet());
 
         primaryStage.setTitle("Hello World");
         primaryStage.setScene(scene);

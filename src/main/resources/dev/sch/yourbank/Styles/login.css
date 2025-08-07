@@ -1,0 +1,47 @@
+.login-container {
+    -fx-background-color: linear-gradient(to right, #00c6ff, #0072ff);
+}
+
+.logo-section {
+    -fx-padding: 20;
+    -fx-spacing: 10;
+}
+
+.brand-text {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-fill: white;
+    -fx-text-fill: white;
+}
+
+.login-card {
+    -fx-background-color: white;
+    -fx-padding: 25;
+    -fx-spacing: 12;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 10, 0.1, 0, 4);
+    -fx-min-width: 320px;
+}
+
+/* TextField, PasswordField, ChoiceBox */
+.text-field, .password-field, .choice-box {
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-padding: 8 12;
+    -fx-border-color: #ccc;
+    -fx-border-width: 1;
+}
+
+/* Button style */
+.button {
+    -fx-background-color: #007bff;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #0056b3;
+}
