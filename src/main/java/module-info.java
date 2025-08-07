@@ -4,10 +4,18 @@ module dev.sch.yourbank {
 
     requires org.controlsfx.controls;
     requires org.kordamp.bootstrapfx.core;
+    requires java.sql;
+    requires org.xerial.sqlitejdbc;
 
     opens dev.sch.yourbank to javafx.fxml;
+    opens dev.sch.yourbank.Controllers to javafx.fxml;
     opens dev.sch.yourbank.Controllers.Client to javafx.fxml;
+    opens dev.sch.yourbank.Controllers.Admin to javafx.fxml;
 
     exports dev.sch.yourbank;
+    exports dev.sch.yourbank.Controllers;
     exports dev.sch.yourbank.Controllers.Client;
+    exports dev.sch.yourbank.Controllers.Admin;
+    exports dev.sch.yourbank.Models;
+    exports dev.sch.yourbank.Views;
 }
