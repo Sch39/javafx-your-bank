@@ -1,11 +1,17 @@
 module dev.sch.yourbank {
     requires javafx.controls;
     requires javafx.fxml;
+    requires javafx.base;
+    requires javafx.graphics;
 
     requires org.controlsfx.controls;
     requires org.kordamp.bootstrapfx.core;
     requires java.sql;
     requires org.xerial.sqlitejdbc;
+//    ikon-li
+    requires org.kordamp.ikonli.core;
+    requires org.kordamp.ikonli.javafx;
+    requires org.kordamp.ikonli.fontawesome6;
 
     opens dev.sch.yourbank to javafx.fxml;
     opens dev.sch.yourbank.Controllers to javafx.fxml;
