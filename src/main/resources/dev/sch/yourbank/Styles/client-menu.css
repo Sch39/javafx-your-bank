@@ -1,0 +1,56 @@
+.sidebar {
+    -fx-background-color: #f8f9fa;
+    -fx-padding: 0;
+    -fx-border-width: 0 1 0 0;
+    -fx-border-color: #dee2e6;
+    -fx-border-style: solid;
+}
+
+.menu-logo {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.menu-item {
+    -fx-cursor: hand;
+    -fx-padding: 6 12;
+    -fx-background-radius: 4;
+}
+
+.menu-item:hover {
+    -fx-background-color: #e9ecef;
+}
+
+.logout-item {
+    -fx-text-fill: #dc3545;
+}
+
+.logout-item:hover {
+    -fx-background-color: #f8d7da;
+}
+
+
+.report-bug-container {
+    -fx-padding: 10px;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.report-bug-link {
+    -fx-text-fill: #b3b3b3;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-underline: false;
+}
+
+.report-bug-link > .ikonli-fa6s-bug {
+    -fx-fill: #b3b3b3;
+    -fx-font-size: 16px;
+}
+
+.report-bug-link:hover {
+    -fx-text-fill: #000000;
+}
+
+.report-bug-link:hover > .ikonli-fa6s-bug {
+    -fx-fill: #000000;
+}
