@@ -7,6 +7,7 @@ import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.text.Text;
+import javafx.stage.Stage;
 
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -21,7 +22,14 @@ public class LoginController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         submitButton.setOnAction(event -> {
-            Model.getInstance().getViewFactory().showClientWindow();
+            onLogin();
+            Model.getInstance().getViewFactory().closeStage(
+                    (Stage) submitButton.getScene().getWindow()
+            );
         });
+    }
+
+    private void onLogin(){
+        Model.getInstance().getViewFactory().showClientWindow();
     }
 }

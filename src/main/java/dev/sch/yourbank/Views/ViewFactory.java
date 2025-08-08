@@ -50,4 +50,8 @@ public class ViewFactory {
         stage.setTitle("Login");
         stage.show();
     }
+
+    public void closeStage(Stage stage) {
+        stage.close();
+    }
 }
