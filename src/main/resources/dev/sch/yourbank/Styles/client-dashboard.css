@@ -1,0 +1,164 @@
+/* Main container styling */
+.dashboard-container {
+    -fx-background-color: #f7f9fc;
+}
+
+/* Header section styling */
+.header-container {
+    -fx-background-color: #ffffff;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 10, 0, 0, 5);
+}
+
+.welcome-text {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-fill: #333333;
+}
+
+.date-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #666666;
+    -fx-padding: 0 15px;
+}
+
+.notification-icon {
+    -fx-fill: #666666;
+}
+.notification-icon:hover {
+    -fx-fill: #007bff;
+}
+
+/* Section titles */
+.section-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-fill: #333333;
+}
+
+/* Account cards styling */
+.account-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 10px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 5);
+    -fx-pref-width: 250px;
+}
+
+.checking-card {
+    -fx-background-color: linear-gradient(to right, #007bff, #0056b3);
+}
+
+.savings-card {
+    -fx-background-color: linear-gradient(to right, #17a2b8, #0e5c6b);
+}
+
+.account-card .label, .account-card .ikonli-fonticon {
+    -fx-fill: #ffffff;
+    -fx-text-fill: #ffffff;
+}
+
+.account-number {
+    -fx-font-size: 14px;
+}
+
+.account-balance {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.account-type {
+    -fx-font-size: 12px;
+}
+
+
+/* Summary container styling */
+.summary-container {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 10px;
+    -fx-padding: 15px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 5);
+}
+
+.summary-item{
+
+}
+
+.summary-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #666666;
+}
+
+.summary-value {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.income {
+    -fx-text-fill: #28a745; /* Green */
+}
+
+.expenses {
+    -fx-text-fill: #dc3545; /* Red */
+}
+
+/* Transactions list view */
+.transaction-list-view {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 10px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 5);
+}
+
+/* Send money form container */
+.send-money-container {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 10px;
+    -fx-padding: 15px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 5);
+}
+
+/* Form controls */
+.form-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #666666;
+}
+
+.form-field {
+    -fx-background-color: #f0f2f5;
+    -fx-background-radius: 5px;
+    -fx-border-color: #e0e0e0;
+    -fx-border-radius: 5px;
+    -fx-border-width: 1px;
+    -fx-padding: 5px 10px;
+    /*-fx-background-insets: 0;*/
+}
+.text-area {
+    -fx-background-color: transparent;
+    -fx-padding: 0px 0px;
+    -fx-background-radius: 0px;
+    -fx-border-width: 0px;
+}
+
+.form-field .content {
+    -fx-background-color: #f0f2f5;
+    -fx-background-radius: 0px;
+    -fx-border-color: #e0e0e0;
+    -fx-border-radius: 5px;
+    -fx-border-width: 1px;
+}
+
+.form-field .scroll-pane {
+    -fx-background-color: transparent;
+}
+
+.form-field .scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+
+.send-money-button {
+    -fx-background-color: #007bff;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5px;
+}
+.send-money-button:hover {
+    -fx-background-color: #0056b3;
+}

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.text.Text?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+
+<AnchorPane prefHeight="600.0" prefWidth="900.0" styleClass="dashboard-container" stylesheets="@../../Styles/client-dashboard.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="dev.sch.yourbank.Controllers.Client.DashboardController">
+    <children>
+        <!-- Header Section -->
+        <HBox alignment="CENTER_LEFT" prefHeight="70.0" styleClass="header-container" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <padding>
+                <Insets left="40.0" right="20.0" />
+            </padding>
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="welcome-text" text="Hi, Dilan" />
+            <Pane HBox.hgrow="ALWAYS" />
+            <Label fx:id="dateLabel" styleClass="date-label" text="Friday, 08 August 2025" />
+            <FontIcon iconLiteral="fas-bell" iconSize="20" styleClass="notification-icon" />
+        </HBox>
+
+        <!-- Main Content Area -->
+        <HBox alignment="CENTER_LEFT" spacing="20.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="90.0">
+            <VBox spacing="10" HBox.hgrow="ALWAYS">
+                <Text styleClass="section-title" text="My Accounts" />
+                <!-- Account Cards -->
+                <HBox spacing="15.0">
+                    <!-- Checking Account Card -->
+                    <VBox styleClass="account-card, checking-card">
+                        <padding>
+                            <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+                        </padding>
+                        <Label fx:id="checkingAccNumber" styleClass="account-number" text="3555689" />
+                        <Label fx:id="checkingBalance" styleClass="account-balance" text="Rp 4.455.000" />
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <Label styleClass="account-type" text="Checking Account" />
+                            <FontIcon iconLiteral="fas-wallet" iconSize="16" />
+                        </HBox>
+                    </VBox>
+                    <!-- Savings Account Card -->
+                    <VBox styleClass="account-card, savings-card">
+                        <padding>
+                            <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+                        </padding>
+                        <Label fx:id="savingsAccNumber" styleClass="account-number" text="3555689" />
+                        <Label fx:id="savingsBalance" styleClass="account-balance" text="Rp 1.455.000" />
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <Label styleClass="account-type" text="Savings Account" />
+                            <FontIcon iconLiteral="fas-piggy-bank" iconSize="16" />
+                        </HBox>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <!-- Account Summary -->
+            <VBox alignment="CENTER_LEFT" prefWidth="250.0" spacing="10" styleClass="summary-container">
+                <Text styleClass="section-title" text="Accounts Summary" />
+                <VBox spacing="5" styleClass="summary-item">
+                    <Label styleClass="summary-label" text="Income" />
+                    <Label fx:id="incomeLabel" styleClass="summary-value, income" text="+ XAF 400.000" />
+                    <Line endX="200.0" stroke="#cccccc" />
+                </VBox>
+                <VBox spacing="5" styleClass="summary-item">
+                    <Label styleClass="summary-label" text="Expenses" />
+                    <Label fx:id="expensesLabel" styleClass="summary-value, expenses" text="- XAF 200.000" />
+                </VBox>
+            </VBox>
+        </HBox>
+
+        <!-- Bottom Content Area -->
+        <HBox spacing="20.0" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="300.0">
+            <!-- Latest Transactions -->
+            <VBox spacing="10" HBox.hgrow="ALWAYS">
+                <Text styleClass="section-title" text="Latest Transactions" />
+                <ListView fx:id="transactionListView" styleClass="transaction-list-view" HBox.hgrow="ALWAYS" />
+            </VBox>
+
+            <!-- Send Money Form -->
+            <VBox prefWidth="250.0" spacing="10" styleClass="send-money-container">
+                <Text styleClass="section-title" text="Send Money" />
+                <Label styleClass="form-label" text="Payee's Address" />
+                <TextField fx:id="payeeAddressField" styleClass="form-field" />
+                <Label styleClass="form-label" text="Amount in XAF" />
+                <TextField fx:id="amountField" styleClass="form-field" />
+                <Label styleClass="form-label" text="Message (optional)" />
+                <TextArea fx:id="messageArea" prefHeight="80.0" prefWidth="200.0" styleClass="form-field" VBox.vgrow="ALWAYS" />
+                <Button fx:id="sendMoneyButton" mnemonicParsing="false" styleClass="send-money-button" text="Send Money" />
+            </VBox>
+        </HBox>
+    </children>
+</AnchorPane>
