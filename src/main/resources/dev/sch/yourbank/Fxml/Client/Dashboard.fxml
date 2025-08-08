@@ -43,7 +43,7 @@
                         <Label fx:id="checkingBalance" styleClass="account-balance" text="Rp 4.455.000" />
                         <HBox alignment="CENTER_LEFT" spacing="10">
                             <Label styleClass="account-type" text="Checking Account" />
-                            <FontIcon iconLiteral="fas-wallet" iconSize="16" />
+                            <FontIcon styleClass="account-type-icon" iconLiteral="fas-wallet" iconSize="16" />
                         </HBox>
                     </VBox>
                     <!-- Savings Account Card -->
@@ -55,7 +55,7 @@
                         <Label fx:id="savingsBalance" styleClass="account-balance" text="Rp 1.455.000" />
                         <HBox alignment="CENTER_LEFT" spacing="10">
                             <Label styleClass="account-type" text="Savings Account" />
-                            <FontIcon iconLiteral="fas-piggy-bank" iconSize="16" />
+                            <FontIcon styleClass="account-type-icon" iconLiteral="fas-piggy-bank" iconSize="16" />
                         </HBox>
                     </VBox>
                 </HBox>

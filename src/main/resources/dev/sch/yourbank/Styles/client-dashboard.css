@@ -69,6 +69,10 @@
     -fx-font-size: 12px;
 }
 
+.account-type-icon{
+    -fx-fill: #ffffff;
+    -fx-text-fill: #ffffff;
+}
 
 /* Summary container styling */
 .summary-container {
