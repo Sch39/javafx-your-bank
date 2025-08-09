@@ -1,5 +1,7 @@
 package dev.sch.yourbank.Controllers.Client;
 
+import dev.sch.yourbank.Models.Model;
+import dev.sch.yourbank.Views.ViewFactory;
 import javafx.application.Platform;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
@@ -10,6 +12,7 @@ import java.util.List;
 import java.util.ResourceBundle;
 
 public class ClientMenuController implements Initializable {
+
     public Button dashboardItem;
     public Button transactionItem;
     public Button accountItem;
@@ -20,24 +23,47 @@ public class ClientMenuController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        menuButtons = Arrays.asList(dashboardItem, transactionItem, accountItem, profileItem, logoutItem);
+        menuButtons = Arrays.asList(
+                dashboardItem,
+                transactionItem,
+                accountItem,
+                profileItem,
+                logoutItem
+        );
 
         menuButtons.forEach(b -> b.setMaxWidth(Double.MAX_VALUE));
 
-        menuButtons.forEach(b -> b.setOnAction(evt -> {
-            select(b);
-            System.out.println("nav to: "+b.getId());
-        }));
+        setupMenuEvents();
 
-        Platform.runLater(() -> select(dashboardItem));
+        Platform.runLater(() -> selectMenu(dashboardItem, ViewFactory.ClientMenuItem.DASHBOARD));
     }
 
-    private void select(Button selected) {
-        for (Button b : menuButtons) {
-            b.getStyleClass().remove("selected");
+    private void setupMenuEvents() {
+        dashboardItem.setOnAction(evt ->
+                selectMenu(dashboardItem, ViewFactory.ClientMenuItem.DASHBOARD));
+
+        transactionItem.setOnAction(evt ->
+                selectMenu(transactionItem, ViewFactory.ClientMenuItem.TRANSACTIONS));
+
+        accountItem.setOnAction(evt ->
+                selectMenu(accountItem, ViewFactory.ClientMenuItem.TRANSACTIONS));
+
+        profileItem.setOnAction(evt ->
+                selectMenu(profileItem, ViewFactory.ClientMenuItem.DASHBOARD));
+
+        logoutItem.setOnAction(evt ->
+                selectMenu(logoutItem, ViewFactory.ClientMenuItem.TRANSACTIONS));
+    }
+
+    private void selectMenu(Button selectedButton, ViewFactory.ClientMenuItem menuItem) {
+        menuButtons.forEach(b -> b.getStyleClass().remove("selected"));
+
+        if (!selectedButton.getStyleClass().contains("selected")) {
+            selectedButton.getStyleClass().add("selected");
         }
-        if (!selected.getStyleClass().contains("selected")) {
-            selected.getStyleClass().add("selected");
-        }
+
+        Model.getInstance().getViewFactory().setSelectedClientMenu(menuItem);
+
+        System.out.println("Navigating to: " + menuItem);
     }
 }
