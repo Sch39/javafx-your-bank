@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<AnchorPane prefHeight="600.0" prefWidth="900.0" stylesheets="@../../Styles/admin-deposit.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="dev.sch.yourbank.Controllers.Admin.DepositController">
+    <VBox alignment="CENTER" spacing="30.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+        <padding>
+            <Insets top="50.0" />
+        </padding>
+
+        <HBox alignment="CENTER" spacing="10.0" styleClass="search-container">
+            <Label styleClass="search-label" text="Search By Payee Address:" />
+            <TextField fx:id="payeeAddressField" prefHeight="35.0" prefWidth="250.0" promptText="Enter Payee Address" styleClass="search-input" />
+            <Button fx:id="searchButton" styleClass="search-button">
+                <graphic>
+                    <HBox alignment="CENTER" spacing="8">
+                        <FontIcon iconLiteral="fas-search" iconSize="16" styleClass="button-icon" />
+                        <Label styleClass="button-text" text="Search" />
+                    </HBox>
+                </graphic>
+            </Button>
+        </HBox>
+
+        <VBox fx:id="resultContainer" prefHeight="108.0" prefWidth="900.0" styleClass="result-container">
+         <children>
+            <ListView prefHeight="82.0" prefWidth="857.0" />
+         </children>
+        </VBox>
+
+        <VBox alignment="CENTER" spacing="15.0" styleClass="deposit-container">
+            <Label styleClass="deposit-title" text="Deposit Section" />
+            <Label styleClass="deposit-label" text="Amount:" />
+            <TextField fx:id="amountField" prefHeight="35.0" prefWidth="200.0" promptText="Enter Amount" styleClass="deposit-input" />
+            <Button fx:id="depositButton" styleClass="deposit-button">
+                <graphic>
+                    <HBox alignment="CENTER" spacing="8">
+                        <FontIcon iconLiteral="fas-money-check-alt" iconSize="16" styleClass="button-icon" />
+                        <Label styleClass="button-text" text="Deposit" />
+                    </HBox>
+                </graphic>
+            </Button>
+        </VBox>
+    </VBox>
+</AnchorPane>

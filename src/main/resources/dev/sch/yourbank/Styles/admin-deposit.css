@@ -1,0 +1,94 @@
+/* Root background */
+.anchor-pane {
+    -fx-background-color: #f5f6fa;
+}
+
+/* Search Section */
+.search-container {
+    -fx-spacing: 15px;
+}
+
+.search-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #555;
+}
+
+.search-input {
+    -fx-background-color: white;
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+    -fx-border-color: #dcdde1;
+    -fx-border-width: 1px;
+    -fx-padding: 0 10px;
+    -fx-font-size: 14px;
+}
+
+.search-input:focused {
+    -fx-border-color: #4a90e2;
+}
+
+/* Button base style */
+.search-button, .deposit-button {
+    -fx-background-color: #4a90e2;
+    -fx-background-radius: 8px;
+    -fx-padding: 8 18;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 4, 0, 0, 1);
+}
+
+.search-button:hover, .deposit-button:hover {
+    -fx-background-color: #357abd;
+}
+
+.button-text {
+    -fx-font-size: 14px;
+    -fx-text-fill: white;
+    -fx-font-weight: normal;
+}
+
+.button-icon {
+    -fx-fill: white;
+}
+
+/* Result Container */
+.result-container {
+    -fx-background-color: white;
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+    -fx-border-color: #e1e1e1;
+    -fx-padding: 20px;
+}
+
+/* Deposit Section */
+.deposit-container {
+    -fx-background-color: white;
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+    -fx-border-color: #e1e1e1;
+    -fx-padding: 20px;
+}
+
+.deposit-title {
+    -fx-font-size: 16px;
+    -fx-text-fill: #333;
+    -fx-font-weight: bold;
+}
+
+.deposit-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #555;
+}
+
+.deposit-input {
+    -fx-background-color: white;
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+    -fx-border-color: #dcdde1;
+    -fx-border-width: 1px;
+    -fx-padding: 0 10px;
+    -fx-font-size: 14px;
+}
+
+.deposit-input:focused {
+    -fx-border-color: #4a90e2;
+}
