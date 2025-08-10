@@ -45,3 +45,66 @@
 .button:hover {
     -fx-background-color: #0056b3;
 }
+
+/* ChoiceBox */
+.choice-box {
+    -fx-background-color: #f9f9f9;
+    -fx-border-color: #ccc;
+    -fx-border-width: 1;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-padding: 6 12;
+    -fx-font-size: 13px;
+    -fx-cursor: hand;
+}
+
+.choice-box:hover {
+    -fx-border-color: #007bff;
+    -fx-background-color: #ffffff;
+}
+
+.choice-box > .label {
+    -fx-text-fill: #333;
+}
+
+/* Dropdown arrow */
+.choice-box > .open-button > .arrow {
+    -fx-background-color: #007bff;
+    -fx-padding: 4;
+    -fx-shape: "M0,0 L4,4 L8,0 Z";
+}
+
+.choice-box .context-menu {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: #ddd;
+    -fx-padding: 6 0;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 8, 0.1, 0, 2);
+}
+
+.choice-box .menu-item {
+    -fx-padding: 10 14;
+    -fx-background-radius: 6;
+}
+
+.choice-box .menu-item .label {
+    -fx-font-size: 13px;
+    -fx-text-fill: #333;
+}
+
+.choice-box .menu-item:hover {
+    -fx-background-color: #007bff;
+}
+
+.choice-box .menu-item:hover .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.choice-box .menu-item:focused {
+    -fx-background-color: #0056b3;
+}
+.choice-box .menu-item:focused .label {
+    -fx-text-fill: white;
+}
