@@ -31,7 +31,7 @@
                 <!-- Form Section -->
                 <VBox alignment="CENTER_LEFT" spacing="12" styleClass="login-card">
                     <Label text="Choose Your Account Type" />
-                    <ChoiceBox fx:id="accountChoiceBox" prefWidth="280" />
+                    <ChoiceBox fx:id="accountChoiceBox" prefWidth="120" />
 
                     <Label text="Payee Address" />
                     <TextField fx:id="emailField" prefWidth="280" promptText="Enter your email or username" />
