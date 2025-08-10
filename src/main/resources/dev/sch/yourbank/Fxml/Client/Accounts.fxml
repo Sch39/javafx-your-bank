@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<AnchorPane prefHeight="600.0" prefWidth="900.0" styleClass="root-pane" stylesheets="@../../Styles/client-accounts.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="dev.sch.yourbank.Controllers.Client.AccountsController">
+
+    <GridPane hgap="30" vgap="30" AnchorPane.bottomAnchor="20" AnchorPane.leftAnchor="20" AnchorPane.rightAnchor="20" AnchorPane.topAnchor="20">
+        <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES" prefWidth="400" />
+            <ColumnConstraints hgrow="SOMETIMES" prefWidth="400" />
+        </columnConstraints>
+
+        <!-- Checking Account -->
+        <StackPane styleClass="account-info-box" GridPane.columnIndex="0" GridPane.rowIndex="0">
+
+            <VBox spacing="5" styleClass="card, account-card">
+                <Label styleClass="card-title" text="Checking Account" />
+                <Label styleClass="info-label" text="Account Number:" />
+                <Label fx:id="checkingAccountNumber" styleClass="info-value" text="456 987" />
+                <Label styleClass="info-label" text="Transaction Limit:" />
+                <Label fx:id="checkingTransactionLimit" styleClass="info-value" text="Rp 100.000" />
+                <Label styleClass="info-label" text="Date Created:" />
+                <Label fx:id="checkingDateCreated" styleClass="info-value" text="15-12-2021" />
+                <Label styleClass="info-label" text="Balance:" />
+                <Label fx:id="checkingBalance" styleClass="info-value, balance" text="Rp 10.000" />
+            </VBox>
+            <FontIcon iconLiteral="fas-wallet" iconSize="20" styleClass="account-icon" StackPane.alignment="TOP_RIGHT">
+            <StackPane.margin>
+               <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+            </StackPane.margin></FontIcon>
+        </StackPane>
+
+
+        <!-- Transfer to Savings -->
+        <VBox styleClass="card, transfer-card" GridPane.columnIndex="1" GridPane.rowIndex="0">
+            <Label styleClass="card-title" text="Move Funds To Savings" />
+            <TextField fx:id="transferToSavingsAmount" promptText="Amount to Transfer" styleClass="input-field" />
+            <Button fx:id="btnTransferToSavings" styleClass="primary-button" text="Transfer">
+                <graphic>
+                    <FontIcon iconLiteral="fas-arrow-down" iconSize="16" styleClass="icon" />
+                </graphic>
+            </Button>
+        </VBox>
+
+        <!-- Savings Account -->
+        <StackPane styleClass="account-info-box" GridPane.columnIndex="0" GridPane.rowIndex="1">
+
+            <VBox styleClass="card, account-card" spacing="5">
+                <Label styleClass="card-title" text="Savings Account" />
+                <Label styleClass="info-label" text="Account Number:" />
+                <Label fx:id="savingsAccountNumber" styleClass="info-value" text="123 321" />
+                <Label styleClass="info-label" text="Withdrawal Limit:" />
+                <Label fx:id="savingsWithdrawalLimit" styleClass="info-value" text="Rp 50.000" />
+                <Label styleClass="info-label" text="Date Created:" />
+                <Label fx:id="savingsDateCreated" styleClass="info-value" text="29-05-2020" />
+                <Label styleClass="info-label" text="Balance:" />
+                <Label fx:id="savingsBalance" styleClass="info-value, balance" text="Rp 5.000" />
+            </VBox>
+
+            <FontIcon iconLiteral="fas-piggy-bank" iconSize="20" styleClass="account-icon" StackPane.alignment="TOP_RIGHT">
+                <StackPane.margin>
+                    <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                </StackPane.margin>
+            </FontIcon>
+        </StackPane>
+
+        <!-- Transfer to Checking -->
+        <VBox styleClass="card, transfer-card" GridPane.columnIndex="1" GridPane.rowIndex="1">
+            <Label styleClass="card-title" text="Move Funds To Checking" />
+            <TextField fx:id="transferToCheckingAmount" promptText="Amount to Transfer" styleClass="input-field" />
+            <Button fx:id="btnTransferToChecking" styleClass="primary-button" text="Transfer">
+                <graphic>
+                    <FontIcon iconLiteral="fas-arrow-up" iconSize="16" styleClass="icon" />
+                </graphic>
+            </Button>
+        </VBox>
+      <rowConstraints>
+         <RowConstraints />
+         <RowConstraints />
+      </rowConstraints>
+    </GridPane>
+</AnchorPane>

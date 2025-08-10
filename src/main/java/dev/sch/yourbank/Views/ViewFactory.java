@@ -1,24 +1,22 @@
 package dev.sch.yourbank.Views;
 
 import dev.sch.yourbank.Controllers.Client.ClientController;
-import dev.sch.yourbank.Controllers.Client.DashboardController;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.fxml.FXMLLoader;
-import javafx.fxml.Initializable;
 import javafx.scene.Scene;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.util.Objects;
-import java.util.function.Consumer;
 
 public class ViewFactory {
     private AnchorPane dashboardView;
     private AnchorPane transactionView;
+    private AnchorPane accountView;
 
-    private ObjectProperty<AnchorPane> selecteClientMenu = new SimpleObjectProperty<>();
+    private final ObjectProperty<AnchorPane> selectedClientMenu = new SimpleObjectProperty<>();
 
     public AnchorPane getDashboardView() {
         if (dashboardView == null) {
@@ -41,6 +39,17 @@ public class ViewFactory {
         }
 
         return transactionView;
+    }
+    public AnchorPane getAccountView() {
+        if (accountView == null) {
+            try {
+                accountView = new FXMLLoader(getClass().getResource("/dev/sch/yourbank/Fxml/Client/Accounts.fxml")).load();
+            }catch (Exception e){
+                e.printStackTrace();
+            }
+        }
+
+        return accountView;
     }
 
     public void showLoginWindow() {
@@ -80,16 +89,18 @@ public class ViewFactory {
         AnchorPane result = switch (menuItem) {
             case DASHBOARD -> getDashboardView();
             case TRANSACTIONS ->  getTransactionView();
+            case ACCOUNTS ->  getAccountView();
         };
-        this.selecteClientMenu.set(result);
+        this.selectedClientMenu.set(result);
     }
 
     public ObjectProperty<AnchorPane> getSelectedClientMenuProperty() {
-        return this.selecteClientMenu;
+        return this.selectedClientMenu;
     }
 
     public enum ClientMenuItem {
         DASHBOARD,
-        TRANSACTIONS;
+        TRANSACTIONS,
+        ACCOUNTS;
     }
 }

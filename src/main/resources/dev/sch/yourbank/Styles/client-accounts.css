@@ -1,0 +1,78 @@
+.root-pane {
+    -fx-background-color: #f5f7fa;
+    -fx-font-family: "Segoe UI", system-ui, "Helvetica Neue", Arial;
+}
+
+/* Card */
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 12px;
+    -fx-padding: 20;
+    -fx-spacing: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 8, 0, 0, 2);
+}
+
+/* Titles and info */
+.card-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2d3436;
+    -fx-padding: 0 0 10 0;
+}
+.info-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #7f8c8d;
+}
+.info-value {
+    -fx-font-size: 13px;
+    -fx-text-fill: #2d3436;
+    /*-fx-font-weight: bold;*/
+}
+.balance {
+    -fx-font-weight: bolder;
+    -fx-font-size: 14px;
+    -fx-text-fill: #27ae60;
+}
+
+/* Input */
+.input-field {
+    -fx-padding: 10;
+    -fx-background-radius: 6;
+    -fx-border-color: #dcdde1;
+    -fx-border-radius: 6;
+    -fx-font-size: 12px;
+    -fx-background-color: #fbfdff;
+}
+.input-field:focused {
+    -fx-border-color: #27ae60;
+    -fx-border-width: 2;
+}
+
+/* Button */
+.primary-button {
+    -fx-background-color: #27ae60;
+    -fx-text-fill: white;
+    -fx-padding: 8 14;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+    -fx-graphic-text-gap: 8; /* jarak antara ikon dan text */
+}
+.primary-button:hover {
+    -fx-background-color: #219150;
+}
+.icon { -fx-fill: white; }
+
+.transfer-card {
+    -fx-background-color: #ecf9f1;
+    -fx-border-color: #27ae60;
+    -fx-border-radius: 12;
+}
+
+.account-icon {
+    -fx-fill: #27ae60;
+}
+
+.account-info-box {
+    /*-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 8, 0, 0, 2);*/
+
+}

@@ -46,7 +46,7 @@ public class ClientMenuController implements Initializable {
                 selectMenu(transactionItem, ViewFactory.ClientMenuItem.TRANSACTIONS));
 
         accountItem.setOnAction(evt ->
-                selectMenu(accountItem, ViewFactory.ClientMenuItem.TRANSACTIONS));
+                selectMenu(accountItem, ViewFactory.ClientMenuItem.ACCOUNTS));
 
         profileItem.setOnAction(evt ->
                 selectMenu(profileItem, ViewFactory.ClientMenuItem.DASHBOARD));
