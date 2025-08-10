@@ -39,3 +39,7 @@
 .report-bug-link:hover{
     -fx-underline: true;
 }
+
+.menu-logo {
+    -fx-font-weight: bold;
+}
