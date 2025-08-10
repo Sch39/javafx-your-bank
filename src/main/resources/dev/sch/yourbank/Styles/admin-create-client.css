@@ -1,0 +1,94 @@
+/* Background */
+.anchor-pane {
+    -fx-background-color: linear-gradient(to bottom right, #f7f9fc, #eef1f5);
+}
+
+/* Container card */
+.form-container {
+    -fx-background-color: white;
+    -fx-background-radius: 12px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 15, 0, 0, 4);
+    -fx-padding: 30px;
+}
+
+/* Form groups */
+.form-group {
+    -fx-spacing: 8px;
+}
+
+/* Labels */
+.form-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #444;
+    -fx-font-weight: 600;
+}
+
+.section-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #2c3e50;
+    -fx-padding: 0 0 10px 0;
+}
+
+/* Text Fields */
+.form-input {
+    -fx-background-color: #fafbfc;
+    -fx-background-radius: 8px;
+    -fx-border-color: transparent;
+    -fx-padding: 10px 12px;
+    -fx-font-size: 14px;
+    -fx-effect: innershadow(gaussian, rgba(0,0,0,0.05), 2, 0, 0, 1);
+    -fx-transition: 0.2s;
+}
+
+.form-input:focused {
+    -fx-background-color: white;
+    -fx-border-color: #1e7e34;
+    -fx-border-width: 2px;
+}
+
+/* Checkbox */
+.form-check-box .box {
+    -fx-background-color: white;
+    -fx-border-color: #ccc;
+    -fx-border-radius: 4px;
+    -fx-border-width: 1px;
+}
+.form-check-box:selected .box {
+    -fx-background-color: #1e7e34;
+    -fx-border-color: #1e7e34;
+}
+
+/* Account boxes */
+.account-box {
+    -fx-background-color: #f9fafb;
+    -fx-background-radius: 8px;
+    -fx-padding: 10px;
+    -fx-spacing: 6px;
+    -fx-border-color: #e1e5ea;
+    -fx-border-radius: 8px;
+}
+
+/* Button */
+.btn-primary {
+    -fx-background-color: linear-gradient(to right, #1e7e34, #28a745);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 10px 20px;
+    -fx-background-radius: 8px;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 6, 0, 0, 2);
+}
+.btn-primary:hover {
+    -fx-background-color: linear-gradient(to right, #155d25, #218838);
+}
+
+/* Error label */
+.error-label {
+    -fx-text-fill: #e74c3c;
+    -fx-font-size: 12px;
+}
+
+.account-check-box-container {
+}
