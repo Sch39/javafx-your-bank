@@ -1,5 +1,6 @@
 package dev.sch.yourbank.Views;
 
+import dev.sch.yourbank.Controllers.Admin.AdminController;
 import dev.sch.yourbank.Controllers.Client.ClientController;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.SimpleObjectProperty;
@@ -12,11 +13,16 @@ import java.io.IOException;
 import java.util.Objects;
 
 public class ViewFactory {
+//    client
     private AnchorPane dashboardView;
     private AnchorPane transactionView;
     private AnchorPane accountView;
-
     private final ObjectProperty<AnchorPane> selectedClientMenu = new SimpleObjectProperty<>();
+
+//    admin
+    private AnchorPane createClientView;
+    private final ObjectProperty<AnchorPane> selectedAdminMenu = new SimpleObjectProperty<>();
+
     private Stage primaryStage;
 
     public ViewFactory() {
@@ -24,6 +30,17 @@ public class ViewFactory {
 
     public void setPrimaryStage(Stage primaryStage) {
         this.primaryStage = primaryStage;
+    }
+
+    /*
+    Client Section
+     */
+    public void showClientWindow() {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/dev/sch/yourbank/Fxml/Client/Client.fxml"));
+        ClientController controller = new ClientController();
+        loader.setController(controller);
+
+        createStage(loader, "Client");
     }
 
     public AnchorPane getDashboardView() {
@@ -65,16 +82,69 @@ public class ViewFactory {
         createStage(loader, "Login Form");
     }
 
-    public void showClientWindow() {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/dev/sch/yourbank/Fxml/Client/Client.fxml"));
-        ClientController controller = new ClientController();
-        loader.setController(controller);
-
-        createStage(loader, "Client");
+    public void setSelectedClientMenu(ClientMenuItem menuItem) {
+        AnchorPane result = switch (menuItem) {
+            case DASHBOARD -> getDashboardView();
+            case TRANSACTIONS ->  getTransactionView();
+            case ACCOUNTS ->  getAccountView();
+        };
+        this.selectedClientMenu.set(result);
     }
 
-//    public void
+    public ObjectProperty<AnchorPane> getSelectedClientMenuProperty() {
+        return this.selectedClientMenu;
+    }
 
+    public enum ClientMenuItem {
+        DASHBOARD,
+        TRANSACTIONS,
+        ACCOUNTS;
+    }
+
+    /*
+    Admin Section
+     */
+    public void showAdminWindow() {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/dev/sch/yourbank/Fxml/Admin/Admin.fxml"));
+        AdminController controller = new AdminController();
+        loader.setController(controller);
+
+        createStage(loader, "Admin");
+    }
+
+    public AnchorPane getCreateClientView() {
+        if (createClientView == null) {
+            try {
+                createClientView = new FXMLLoader(getClass().getResource("/dev/sch/yourbank/Fxml/Admin/CreateClient.fxml")).load();
+            }catch (Exception e){
+                e.printStackTrace();
+            }
+        }
+
+        return createClientView;
+    }
+
+    public void setSelectedClientMenu(AdminMenuItem menuItem) {
+        AnchorPane result = switch (menuItem){
+            case CREATE_CLIENT ->  getCreateClientView();
+            case LIST_CLIENTS -> null;
+            case DEPOSIT -> null;
+        };
+        this.selectedClientMenu.set(result);
+    }
+
+    public ObjectProperty<AnchorPane>  getSelectedAdminMenuProperty() {
+        return this.selectedAdminMenu;
+    }
+
+    public enum AdminMenuItem {
+        CREATE_CLIENT,
+        LIST_CLIENTS,
+        DEPOSIT
+    }
+    /*
+    Utils Section
+     */
     private void createStage(FXMLLoader loader, String title) {
         if (primaryStage == null) {
             primaryStage = new Stage();
@@ -96,24 +166,5 @@ public class ViewFactory {
 
     public void closeStage(Stage stage) {
         stage.close();
-    }
-
-    public void setSelectedClientMenu(ClientMenuItem menuItem) {
-        AnchorPane result = switch (menuItem) {
-            case DASHBOARD -> getDashboardView();
-            case TRANSACTIONS ->  getTransactionView();
-            case ACCOUNTS ->  getAccountView();
-        };
-        this.selectedClientMenu.set(result);
-    }
-
-    public ObjectProperty<AnchorPane> getSelectedClientMenuProperty() {
-        return this.selectedClientMenu;
-    }
-
-    public enum ClientMenuItem {
-        DASHBOARD,
-        TRANSACTIONS,
-        ACCOUNTS;
     }
 }

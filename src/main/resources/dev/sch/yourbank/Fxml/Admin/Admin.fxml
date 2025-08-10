@@ -3,9 +3,18 @@
 
 <?import javafx.scene.layout.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
+<?import javafx.scene.control.ScrollPane?>
+<BorderPane fx:id="adminParent" xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
-            fx:controller="dev.sch.yourbank.Controllers.Admin.AdminController"
-            prefHeight="400.0" prefWidth="600.0" >
+            prefHeight="600.0" prefWidth="1120.0" maxHeight="600.0"
+            maxWidth="1120.0">
+    <left>
+        <fx:include source="AdminMenu.fxml" />
+    </left>
 
-</AnchorPane>
+    <center>
+        <ScrollPane fx:id="adminCenterContainer" fitToWidth="true" fitToHeight="true">
+            <fx:include source="CreateClient.fxml" />
+        </ScrollPane>
+    </center>
+</BorderPane>
