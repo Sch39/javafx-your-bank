@@ -12,6 +12,7 @@ import org.kordamp.bootstrapfx.BootstrapFX;
 public class App extends Application {
     @Override
     public void start(Stage primaryStage) throws Exception {
+        Model.getInstance().getViewFactory().setPrimaryStage(primaryStage);
         Model.getInstance().getViewFactory().showLoginWindow();
 
     }

@@ -23,9 +23,9 @@ public class LoginController implements Initializable {
     public void initialize(URL url, ResourceBundle resourceBundle) {
         submitButton.setOnAction(event -> {
             onLogin();
-            Model.getInstance().getViewFactory().closeStage(
-                    (Stage) submitButton.getScene().getWindow()
-            );
+//            Model.getInstance().getViewFactory().closeStage(
+//                    (Stage) submitButton.getScene().getWindow()
+//            );
         });
     }
 

@@ -17,6 +17,14 @@ public class ViewFactory {
     private AnchorPane accountView;
 
     private final ObjectProperty<AnchorPane> selectedClientMenu = new SimpleObjectProperty<>();
+    private Stage primaryStage;
+
+    public ViewFactory() {
+    }
+
+    public void setPrimaryStage(Stage primaryStage) {
+        this.primaryStage = primaryStage;
+    }
 
     public AnchorPane getDashboardView() {
         if (dashboardView == null) {
@@ -54,7 +62,7 @@ public class ViewFactory {
 
     public void showLoginWindow() {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/dev/sch/yourbank/Fxml/Login.fxml"));
-        createStage(loader);
+        createStage(loader, "Login Form");
     }
 
     public void showClientWindow() {
@@ -62,10 +70,15 @@ public class ViewFactory {
         ClientController controller = new ClientController();
         loader.setController(controller);
 
-        createStage(loader);
+        createStage(loader, "Client");
     }
 
-    private void createStage(FXMLLoader loader) {
+//    public void
+
+    private void createStage(FXMLLoader loader, String title) {
+        if (primaryStage == null) {
+            primaryStage = new Stage();
+        }
         Scene scene = null;
         try {
             scene = new Scene(loader.load());
@@ -74,10 +87,10 @@ public class ViewFactory {
         }catch (Exception e){
             e.printStackTrace();
         }
-        Stage stage = new Stage();
-        stage.setScene(scene);
-        stage.setTitle("Login");
-        stage.show();
+        primaryStage.setScene(scene);
+        primaryStage.setTitle(title);
+        primaryStage.centerOnScreen();
+        primaryStage.show();
 
     }
 
