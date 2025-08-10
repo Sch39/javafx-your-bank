@@ -1,9 +1,14 @@
 package dev.sch.yourbank.Controllers.Admin;
 
+import dev.sch.yourbank.Models.Model;
+import dev.sch.yourbank.Views.ViewFactory;
+import javafx.application.Platform;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 
 import java.net.URL;
+import java.util.Arrays;
+import java.util.List;
 import java.util.ResourceBundle;
 
 public class AdminMenuController implements Initializable {
@@ -12,8 +17,34 @@ public class AdminMenuController implements Initializable {
     public Button depositItem;
     public Button logoutItem;
 
+    List<Button> menuButtons;
+
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        
+        menuButtons = Arrays.asList(
+                createClientItem,
+                clientsItem,
+                depositItem,
+                logoutItem
+        );
+
+        menuButtons.forEach(button -> button.setMaxWidth(Double.MAX_VALUE));
+        setupMenuEvents();
+        Platform.runLater(()->selectMenu(createClientItem, ViewFactory.AdminMenuItem.CREATE_CLIENT));
+    }
+
+    private void setupMenuEvents() {
+        createClientItem.setOnAction(event -> selectMenu(createClientItem, ViewFactory.AdminMenuItem.CREATE_CLIENT));
+        clientsItem.setOnAction(event -> selectMenu(clientsItem, ViewFactory.AdminMenuItem.LIST_CLIENTS));
+    }
+
+    private void selectMenu(Button selectedButton, ViewFactory.AdminMenuItem menuItem) {
+        menuButtons.forEach(button -> button.getStyleClass().remove("selected"));
+
+        if (!selectedButton.getStyleClass().contains("selected")) {
+            selectedButton.getStyleClass().add("selected");
+        }
+        Model.getInstance().getViewFactory().setSelectedAdminMenu(menuItem);
+        System.out.println("Navigating to: "+menuItem);
     }
 }

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.control.ListView?>
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="dev.sch.yourbank.Controllers.Admin.ClientsController"
+            prefHeight="600.0" prefWidth="900.0" stylesheets="@../../Styles/admin-clients.css">
+    <Text layoutX="14.0" layoutY="27.0" strokeType="OUTSIDE" text="Clients List" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="14.0" />
+
+    <ListView fx:id="clientsListView" layoutX="14.0" layoutY="40.0" prefHeight="450" prefWidth="600" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="50.0" />
+</AnchorPane>

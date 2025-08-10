@@ -21,6 +21,7 @@ public class ViewFactory {
 
 //    admin
     private AnchorPane createClientView;
+    private AnchorPane clientsView;
     private final ObjectProperty<AnchorPane> selectedAdminMenu = new SimpleObjectProperty<>();
 
     private Stage primaryStage;
@@ -124,13 +125,25 @@ public class ViewFactory {
         return createClientView;
     }
 
-    public void setSelectedClientMenu(AdminMenuItem menuItem) {
+    public AnchorPane getClientsView() {
+        if (clientsView == null) {
+            try {
+                clientsView = new FXMLLoader(getClass().getResource("/dev/sch/yourbank/Fxml/Admin/Clients.fxml")).load();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+
+        return clientsView;
+    }
+
+    public void setSelectedAdminMenu(AdminMenuItem menuItem) {
         AnchorPane result = switch (menuItem){
-            case CREATE_CLIENT ->  getCreateClientView();
-            case LIST_CLIENTS -> null;
+            case LIST_CLIENTS -> getClientsView();
             case DEPOSIT -> null;
+            default -> getCreateClientView();
         };
-        this.selectedClientMenu.set(result);
+        this.selectedAdminMenu.set(result);
     }
 
     public ObjectProperty<AnchorPane>  getSelectedAdminMenuProperty() {

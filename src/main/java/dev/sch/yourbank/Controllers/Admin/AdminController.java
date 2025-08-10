@@ -1,5 +1,6 @@
 package dev.sch.yourbank.Controllers.Admin;
 
+import dev.sch.yourbank.Models.Model;
 import javafx.fxml.Initializable;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.BorderPane;
@@ -13,6 +14,12 @@ public class AdminController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-
+        Model.getInstance()
+                .getViewFactory()
+                .getSelectedAdminMenuProperty()
+                .addListener((observable, oldValue, newValue) -> {
+                    adminCenterContainer.setContent(newValue);
+                    System.out.println("Admin Menu selected: "+newValue.getId());
+                });
     }
 }
