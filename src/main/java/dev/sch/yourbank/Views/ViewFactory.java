@@ -6,6 +6,7 @@ import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 
@@ -182,6 +183,8 @@ public class ViewFactory {
         }catch (Exception e){
             e.printStackTrace();
         }
+        primaryStage.getIcons().clear();
+        primaryStage.getIcons().add(new Image(Objects.requireNonNull(getClass().getResourceAsStream("/dev/sch/yourbank/Images/app-icon.png"))));
         primaryStage.setScene(scene);
         primaryStage.setTitle(title);
         primaryStage.centerOnScreen();
