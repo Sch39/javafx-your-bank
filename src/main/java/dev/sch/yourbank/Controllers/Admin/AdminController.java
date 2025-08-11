@@ -1,6 +1,7 @@
 package dev.sch.yourbank.Controllers.Admin;
 
 import dev.sch.yourbank.Models.Model;
+import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.BorderPane;
@@ -10,7 +11,8 @@ import java.util.ResourceBundle;
 
 public class AdminController implements Initializable {
     private BorderPane adminParent;
-    public ScrollPane adminCenterContainer;
+    @FXML
+    private ScrollPane adminCenterContainer;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
