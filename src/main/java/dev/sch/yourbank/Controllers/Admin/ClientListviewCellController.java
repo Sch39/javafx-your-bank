@@ -1,5 +1,6 @@
 package dev.sch.yourbank.Controllers.Admin;
 
+import dev.sch.yourbank.Models.Client;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -15,6 +16,12 @@ public class ClientListviewCellController implements Initializable {
     public Label dateLbl;
     public Button deleteBtn;
     public Label svAccLbl;
+
+    private final Client client;
+
+    public ClientListviewCellController(Client client) {
+        this.client = client;
+    }
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
