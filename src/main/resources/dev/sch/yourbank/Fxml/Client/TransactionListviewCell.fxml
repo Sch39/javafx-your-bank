@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<AnchorPane prefHeight="60.0" prefWidth="870.0" styleClass="transaction-cell,credit" stylesheets="@../../Styles/client-transaction-listview-cell.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="dev.sch.yourbank.Controllers.Client.TransactionListviewCellController">
+
+    <HBox alignment="CENTER_LEFT" spacing="16" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+        <padding>
+            <Insets left="16" right="16" />
+        </padding>
+
+        <VBox alignment="CENTER">
+            <FontIcon fx:id="transactionIcon" iconLiteral="fas-arrow-left" styleClass="transaction-icon" />
+        </VBox>
+
+        <Label fx:id="dateLabel" styleClass="transaction-date" text="2022-06-08" />
+
+        <Region HBox.hgrow="ALWAYS" />
+
+        <HBox alignment="CENTER_LEFT" spacing="8">
+            <Label fx:id="senderLabel" styleClass="sender-name" text="Patrick" />
+            <Label styleClass="arrow-symbol" text="›">
+            <font>
+               <Font size="18.0" />
+            </font></Label>
+            <Label fx:id="receiverLabel" styleClass="receiver-name" text="James" />
+        </HBox>
+
+        <Region HBox.hgrow="ALWAYS" />
+
+        <Label fx:id="amountLabel" styleClass="transaction-amount" text="Rp 10,000" />
+    </HBox>
+</AnchorPane>

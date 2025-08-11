@@ -1,0 +1,46 @@
+/* Main container */
+.transaction-cell {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 0 0 1px 0;
+    -fx-padding: 0;
+}
+
+.transaction-cell:hover {
+    -fx-background-color: #f9f9f9;
+}
+
+.transaction-icon {
+    -fx-font-size: 18px;
+}
+
+.transaction-cell.credit .transaction-icon {
+    -fx-fill: #2e7d32; /* hijau */
+}
+
+.transaction-cell.debit .transaction-icon {
+    -fx-fill: #c62828; /* merah */
+}
+
+.transaction-date, .sender-name, .receiver-name {
+    -fx-font-size: 14px;
+    -fx-text-fill: #333;
+}
+
+.arrow-symbol {
+    -fx-text-fill: #999;
+    -fx-font-weight: bold;
+}
+
+.transaction-amount {
+    -fx-background-color: #2e7d32;
+    -fx-text-fill: #fff;
+    -fx-padding: 4 10;
+    -fx-background-radius: 6px;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+}
+
+.transaction-cell.debit .transaction-amount {
+    -fx-background-color: #c62828;
+}
