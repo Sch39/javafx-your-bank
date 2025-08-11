@@ -2,6 +2,8 @@ package dev.sch.yourbank.Controllers;
 
 import dev.sch.yourbank.Models.Model;
 import dev.sch.yourbank.Views.AccountType;
+import javafx.animation.PauseTransition;
+import javafx.animation.Timeline;
 import javafx.collections.FXCollections;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
@@ -9,14 +11,14 @@ import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.text.Text;
-import javafx.stage.Stage;
+import javafx.util.Duration;
 
 import java.net.URL;
 import java.util.ResourceBundle;
 
 public class LoginController implements Initializable {
     public ChoiceBox<AccountType> accountChoiceBox;
-    public TextField emailField;
+    public TextField payeeAddressField;
     public PasswordField passwordField;
     public Button submitButton;
     public Text errorMessage;
@@ -40,9 +42,24 @@ public class LoginController implements Initializable {
             return;
         }
 
-        switch (selectedType) {
-            case CLIENT -> Model.getInstance().getViewFactory().showClientWindow();
-            case ADMIN -> Model.getInstance().getViewFactory().showAdminWindow();
+        if (selectedType == AccountType.CLIENT) {
+            Model.getInstance()
+                    .loginCLient(payeeAddressField.getText(), passwordField.getText());
+            System.out.println("payee address: " + payeeAddressField.getText()+", password: "+passwordField.getText());
+            if (Model.getInstance().isClientLoggedIn()){
+                Model.getInstance().getViewFactory().showClientWindow();
+            }else {
+                errorMessage.setText("PayeeAddress and password are incorrect!");
+                errorMessage.setVisible(true);
+                PauseTransition delay = new PauseTransition(Duration.seconds(1.5));
+                delay.setOnFinished(event -> {
+                    errorMessage.setVisible(false);
+                    errorMessage.setText(null);
+                });
+                delay.play();
+            }
+        } else {
+            Model.getInstance().getViewFactory().showAdminWindow();
         }
     }
 }

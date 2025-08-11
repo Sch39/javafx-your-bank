@@ -34,13 +34,13 @@
                     <ChoiceBox fx:id="accountChoiceBox" prefWidth="120" />
 
                     <Label text="Payee Address" />
-                    <TextField fx:id="emailField" prefWidth="280" promptText="Enter your email or username" />
+                    <TextField fx:id="payeeAddressField" prefWidth="280" promptText="Enter your email or username" />
 
                     <Label text="Password" />
                     <PasswordField fx:id="passwordField" prefWidth="280" promptText="Enter your password" />
 
                     <Button fx:id="submitButton" prefWidth="280" text="Submit" />
-                    <Text fx:id="errorMessage" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="text-danger, b" text="Error:" wrappingWidth="45.3378963470459" />
+                    <Text visible="false" fx:id="errorMessage" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="text-danger" text="Error:" />
                 </VBox>
             </HBox>
         </StackPane>
