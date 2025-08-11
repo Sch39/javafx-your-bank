@@ -10,5 +10,5 @@
             prefHeight="600.0" prefWidth="900.0" stylesheets="@../../Styles/admin-clients.css">
     <Text layoutX="14.0" layoutY="27.0" strokeType="OUTSIDE" text="Clients List" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="14.0" />
 
-    <ListView fx:id="clientsListView" layoutX="14.0" layoutY="40.0" prefHeight="450" prefWidth="600" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="50.0" />
+    <ListView fx:id="clientsListView" layoutX="14.0" layoutY="55.0" prefHeight="523.0" prefWidth="876.0" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="50.0" />
 </AnchorPane>
