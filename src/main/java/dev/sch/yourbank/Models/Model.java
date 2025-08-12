@@ -10,6 +10,8 @@ public class Model {
     private AccountType accountType = AccountType.CLIENT;
 
 //    Admin property
+    private Admin admin;
+    private boolean isAdminLoggedIn = false;
 
 //    Client property
     private Client client;
@@ -58,7 +60,7 @@ public class Model {
     public void loginClient(String username, String password) {
         CheckingAccount checkingAccount;
         SavingAccount savingAccount;
-        client = DatabaseManager.getClientData(username, password);
+        client = DatabaseManager.getClient(username, password);
         if (client != null) {
             isClientLoggedIn = true;
         }
@@ -67,4 +69,18 @@ public class Model {
     /*
     admin method
      */
+    public boolean isAdminLoggedIn() {
+        return isAdminLoggedIn;
+    }
+
+    public void setAdminLoggedIn(boolean adminLoggedIn) {
+        isAdminLoggedIn = adminLoggedIn;
+    }
+
+    public void loginAdmin(String username, String password) {
+        admin = DatabaseManager.getAdmin(username, password);
+        if (admin != null) {
+            isAdminLoggedIn = true;
+        }
+    }
 }

@@ -58,7 +58,20 @@ public class LoginController implements Initializable {
                 delay.play();
             }
         } else {
-            Model.getInstance().getViewFactory().showAdminWindow();
+            Model.getInstance()
+                    .loginAdmin(payeeAddressField.getText(), passwordField.getText());
+            if (Model.getInstance().isAdminLoggedIn()){
+                Model.getInstance().getViewFactory().showAdminWindow();
+            }else {
+                errorMessage.setText("Username and password are incorrect!");
+                errorMessage.setVisible(true);
+                PauseTransition delay = new PauseTransition(Duration.seconds(1.5));
+                delay.setOnFinished(event -> {
+                    errorMessage.setVisible(false);
+                    errorMessage.setText(null);
+                });
+                delay.play();
+            }
         }
     }
 }
