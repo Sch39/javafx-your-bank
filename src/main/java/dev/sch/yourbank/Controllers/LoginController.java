@@ -44,7 +44,7 @@ public class LoginController implements Initializable {
         if (selectedType == AccountType.CLIENT) {
             Model.getInstance()
                     .loginClient(payeeAddressField.getText(), passwordField.getText());
-            System.out.println("payee address: " + payeeAddressField.getText()+", password: "+passwordField.getText());
+
             if (Model.getInstance().isClientLoggedIn()){
                 Model.getInstance().getViewFactory().showClientWindow();
             }else {

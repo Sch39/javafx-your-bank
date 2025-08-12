@@ -51,17 +51,16 @@ public class DatabaseManager {
     /*
     Client
      */
-    public static Client getClient(String payeeAddress, String password) {
+    public static Client getClient(String payeeAddress) {
         Client client = null;
 
         String query = """
                     SELECT *
                     FROM Clients
-                    WHERE PayeeAddress=? AND Password=? ;
+                    WHERE PayeeAddress=?;
                     """;
         try(PreparedStatement preparedStatement = getConnection().prepareStatement(query)){
             preparedStatement.setString(1, payeeAddress);
-            preparedStatement.setString(2, password);
 
             try(ResultSet resultSet = preparedStatement.executeQuery()) {
                 if (resultSet.next()) {
@@ -69,6 +68,7 @@ public class DatabaseManager {
                     client.fNameProperty().set(resultSet.getString("FirstName"));
                     client.lNameProperty().set(resultSet.getString("LastName"));
                     client.payeeAddressProperty().set(resultSet.getString("PayeeAddress"));
+                    client.passwordProperty().set(resultSet.getString("Password"));
 
                     LocalDate date = LocalDate.parse(resultSet.getString("Date"));
                     client.dateCreatedProperty().set(date);

@@ -1,5 +1,6 @@
 package dev.sch.yourbank.Models;
 
+import dev.sch.yourbank.Utils.BCryptUtil;
 import dev.sch.yourbank.Utils.DatabaseManager;
 import dev.sch.yourbank.Views.AccountType;
 import dev.sch.yourbank.Views.ViewFactory;
@@ -56,8 +57,9 @@ public class Model {
     public void loginClient(String username, String password) {
         CheckingAccount checkingAccount;
         SavingAccount savingAccount;
-        client = DatabaseManager.getClient(username, password);
-        if (client != null) {
+        client = DatabaseManager.getClient(username);
+        if (client != null
+        && BCryptUtil.checkPassword(password, client.passwordProperty().get())) {
             isClientLoggedIn = true;
         }
     }
