@@ -20,8 +20,9 @@ public class AdminController implements Initializable {
                 .getViewFactory()
                 .getSelectedAdminMenuProperty()
                 .addListener((observable, oldValue, newValue) -> {
-                    adminCenterContainer.setContent(newValue);
-                    System.out.println("Admin Menu selected: "+newValue.getId());
+                    if (newValue != null) {
+                        adminCenterContainer.setContent(newValue);
+                    }
                 });
     }
 }

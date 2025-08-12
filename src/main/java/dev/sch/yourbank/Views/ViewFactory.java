@@ -158,6 +158,7 @@ public class ViewFactory {
         AnchorPane result = switch (menuItem){
             case LIST_CLIENTS -> getClientsView();
             case DEPOSIT -> getDepositView();
+            case LOGOUT ->  null;
             default -> getCreateClientView();
         };
         this.selectedAdminMenu.set(result);
@@ -170,7 +171,8 @@ public class ViewFactory {
     public enum AdminMenuItem {
         CREATE_CLIENT,
         LIST_CLIENTS,
-        DEPOSIT
+        DEPOSIT,
+        LOGOUT
     }
     /*
     Utils Section

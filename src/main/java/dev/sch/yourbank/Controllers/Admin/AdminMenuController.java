@@ -37,6 +37,10 @@ public class AdminMenuController implements Initializable {
         createClientItem.setOnAction(event -> selectMenu(createClientItem, ViewFactory.AdminMenuItem.CREATE_CLIENT));
         clientsItem.setOnAction(event -> selectMenu(clientsItem, ViewFactory.AdminMenuItem.LIST_CLIENTS));
         depositItem.setOnAction(event -> selectMenu(depositItem, ViewFactory.AdminMenuItem.DEPOSIT));
+        logoutItem.setOnAction(event -> {
+            selectMenu(logoutItem, ViewFactory.AdminMenuItem.LOGOUT);
+            onLogout();
+        });
     }
 
     private void selectMenu(Button selectedButton, ViewFactory.AdminMenuItem menuItem) {
@@ -47,5 +51,13 @@ public class AdminMenuController implements Initializable {
         }
         Model.getInstance().getViewFactory().setSelectedAdminMenu(menuItem);
         System.out.println("Navigating to: "+menuItem);
+    }
+
+    private void onLogout(){
+        Model.getInstance()
+                .clearAdminLoginSession();
+        Model.getInstance()
+                .getViewFactory()
+                .showLoginWindow();
     }
 }

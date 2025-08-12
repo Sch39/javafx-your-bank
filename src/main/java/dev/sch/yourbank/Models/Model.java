@@ -19,7 +19,6 @@ public class Model {
 
     public Model() {
         this.viewFactory = new  ViewFactory();
-
         this.client = new Client();
     }
 
@@ -84,7 +83,10 @@ public class Model {
             isAdminLoggedIn = true;
         }
     }
-
+    public void clearAdminLoginSession() {
+        admin = null;
+        isAdminLoggedIn = false;
+    }
     /*
     Utilities
      */

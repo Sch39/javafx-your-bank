@@ -23,22 +23,14 @@ public class LoginController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         accountChoiceBox.setItems(FXCollections.observableArrayList(AccountType.CLIENT, AccountType.ADMIN));
-        accountChoiceBox.setValue(AccountType.CLIENT);
+        accountChoiceBox.setValue(Model.getInstance().getAccountType());
         accountChoiceBox.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
-            if (newValue == AccountType.CLIENT) {
-                payeeAddressLabel.setText("Payee Address");
-                payeeAddressField.setPromptText("Enter your payee address");
-            }else  {
-                payeeAddressLabel.setText("Username");
-                payeeAddressField.setPromptText("Enter your username");
-            }
+            setFieldAndLabelBasedAccountType(newValue);
             Model.getInstance().setAccountType(newValue);
         });
+        setFieldAndLabelBasedAccountType(accountChoiceBox.getValue());
         submitButton.setOnAction(event -> {
             onLogin();
-//            Model.getInstance().getViewFactory().closeStage(
-//                    (Stage) submitButton.getScene().getWindow()
-//            );
         });
     }
 
@@ -80,6 +72,16 @@ public class LoginController implements Initializable {
                 });
                 delay.play();
             }
+        }
+    }
+
+    private void setFieldAndLabelBasedAccountType(AccountType accountType) {
+        if (accountType == AccountType.CLIENT) {
+            payeeAddressLabel.setText("Payee Address");
+            payeeAddressField.setPromptText("Enter your payee address");
+        }else  {
+            payeeAddressLabel.setText("Username");
+            payeeAddressField.setPromptText("Enter your username");
         }
     }
 }
