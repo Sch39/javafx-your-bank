@@ -82,7 +82,77 @@ public class DatabaseManager {
         return client;
     }
 
+    public static void createClient(Connection conn, String firstName, String lastName, String password, String payeeAddress, LocalDate date) throws SQLException {
+        String query = """
+                    INSERT INTO Clients(FirstName, LastName, Password, PayeeAddress, Date)
+                    VALUES (?, ?, ?, ?, ?);
+        """;
+        try(PreparedStatement preparedStatement = conn.prepareStatement(query)){
+            preparedStatement.setString(1, firstName);
+            preparedStatement.setString(2, lastName);
+            preparedStatement.setString(3, password);
+            preparedStatement.setString(4, payeeAddress);
+            preparedStatement.setString(5, date.toString());
+
+            int rowsInserted = preparedStatement.executeUpdate();
+            if (rowsInserted > 0) {
+                System.out.println(query + " rows inserted");
+            }
+        }
+    }
+
+    public static void createCheckingAccount(Connection conn, String owner, String accountNumber, double tLimit, double balance) throws SQLException {
+        String query = """
+                    INSERT INTO CheckingAccounts(Owner,AccountNumber,TransactionLimit, Balance)
+                    VALUES(?, ?, ?, ?);
+        """;
+        try(PreparedStatement preparedStatement = conn.prepareStatement(query)){
+            preparedStatement.setString(1, owner);
+            preparedStatement.setString(2, accountNumber);
+            preparedStatement.setDouble(3, tLimit);
+            preparedStatement.setDouble(4, balance);
+
+            int rowsInserted = preparedStatement.executeUpdate();
+            if (rowsInserted > 0) {
+                System.out.println(query + " rows inserted");
+            }
+        }
+    }
+    public static void createSavingAccount(Connection conn, String owner, String accountNumber, double wLimit, double balance) throws SQLException {
+        String query = """
+                    INSERT INTO SavingsAccounts(Owner,AccountNumber,WithdrawalLimit, Balance)
+                    VALUES(?, ?, ?, ?);
+        """;
+        try(PreparedStatement preparedStatement = conn.prepareStatement(query)){
+            preparedStatement.setString(1, owner);
+            preparedStatement.setString(2, accountNumber);
+            preparedStatement.setDouble(3, wLimit);
+            preparedStatement.setDouble(4, balance);
+
+            int rowsInserted = preparedStatement.executeUpdate();
+            if (rowsInserted > 0) {
+                System.out.println(query + " rows inserted");
+            }
+        }
+    }
     /*
     Utils
      */
+    public static int countDuplicatePayeeAddressWIthPrefix(String prefix) {
+        String query = """
+                    SELECT COUNT(*) FROM Clients
+                    WHERE PayeeAddress LIKE ?
+        """;
+        int count = 0;
+        try(PreparedStatement ps = getConnection().prepareStatement(query)){
+            ps.setString(1, prefix+"%");
+            try(ResultSet rs = ps.executeQuery()){
+                count = rs.getInt(1);
+            }
+        }catch (SQLException e){
+            e.printStackTrace();
+        }
+
+        return count;
+    }
 }

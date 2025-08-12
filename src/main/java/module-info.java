@@ -12,6 +12,7 @@ module dev.sch.yourbank {
     requires org.kordamp.ikonli.core;
     requires org.kordamp.ikonli.javafx;
     requires org.kordamp.ikonli.fontawesome6;
+    requires jbcrypt;
 
     opens dev.sch.yourbank to javafx.fxml;
     opens dev.sch.yourbank.Controllers to javafx.fxml;
