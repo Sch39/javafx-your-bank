@@ -5,10 +5,7 @@ import dev.sch.yourbank.Views.AccountType;
 import javafx.animation.PauseTransition;
 import javafx.collections.FXCollections;
 import javafx.fxml.Initializable;
-import javafx.scene.control.Button;
-import javafx.scene.control.ChoiceBox;
-import javafx.scene.control.PasswordField;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.text.Text;
 import javafx.util.Duration;
 
@@ -21,11 +18,20 @@ public class LoginController implements Initializable {
     public PasswordField passwordField;
     public Button submitButton;
     public Text errorMessage;
+    public Label payeeAddressLabel;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         accountChoiceBox.setItems(FXCollections.observableArrayList(AccountType.CLIENT, AccountType.ADMIN));
         accountChoiceBox.setValue(AccountType.CLIENT);
+        accountChoiceBox.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
+            if (newValue == AccountType.CLIENT) {
+                payeeAddressLabel.setText("Payee Address");
+            }else  {
+                payeeAddressLabel.setText("Username");
+            }
+            Model.getInstance().setAccountType(newValue);
+        });
         submitButton.setOnAction(event -> {
             onLogin();
 //            Model.getInstance().getViewFactory().closeStage(

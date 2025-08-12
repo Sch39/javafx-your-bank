@@ -33,7 +33,7 @@
                     <Label text="Choose Your Account Type" />
                     <ChoiceBox fx:id="accountChoiceBox" prefWidth="120" />
 
-                    <Label text="Payee Address" />
+                    <Label fx:id="payeeAddressLabel" text="Payee Address" />
                     <TextField fx:id="payeeAddressField" prefWidth="280" promptText="Enter your email or username" />
 
                     <Label text="Password" />
