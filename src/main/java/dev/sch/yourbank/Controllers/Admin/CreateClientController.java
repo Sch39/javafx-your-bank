@@ -21,11 +21,11 @@ public class CreateClientController implements Initializable {
     public PasswordField passwordField;
     public CheckBox pAddressCheckBox;
     public TextField pAddressField;
-    public CheckBox checkingAccCheckBox;
     public VBox checkingAccVBox;
+    public CheckBox checkingAccCheckBox;
     public TextField checkingAccBalField;
-    public CheckBox savingsAccCheckBox;
     public VBox savingsAccVBox;
+    public CheckBox savingsAccCheckBox;
     public TextField savingsAccBalField;
     public Button createClientButton;
     public Label errorLabel;
@@ -116,6 +116,7 @@ public class CreateClientController implements Initializable {
             createClientButton.setDisable(false);
             if (task.getValue()) {
                 successLabel.setVisible(true);
+                clearFields();
             } else {
                 errorLabel.setVisible(true);
             }
@@ -137,5 +138,17 @@ public class CreateClientController implements Initializable {
         int numberAcc = DatabaseManager.countDuplicatePayeeAddressWIthPrefix(pAddress);
         pAddress += (numberAcc+1);
         return pAddress;
+    }
+
+    private void clearFields() {
+        fNameField.clear();
+        lNameField.clear();
+        passwordField.clear();
+        pAddressCheckBox.selectedProperty().set(false);
+        pAddressField.clear();
+        checkingAccCheckBox.selectedProperty().set(false);
+        checkingAccBalField.clear();
+        savingsAccCheckBox.selectedProperty().set(false);
+        savingsAccBalField.clear();
     }
 }
