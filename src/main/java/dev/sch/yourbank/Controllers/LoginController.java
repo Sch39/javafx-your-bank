@@ -27,8 +27,10 @@ public class LoginController implements Initializable {
         accountChoiceBox.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
             if (newValue == AccountType.CLIENT) {
                 payeeAddressLabel.setText("Payee Address");
+                payeeAddressField.setPromptText("Enter your payee address");
             }else  {
                 payeeAddressLabel.setText("Username");
+                payeeAddressField.setPromptText("Enter your username");
             }
             Model.getInstance().setAccountType(newValue);
         });
