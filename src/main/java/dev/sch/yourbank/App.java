@@ -1,14 +1,10 @@
 package dev.sch.yourbank;
 
 import dev.sch.yourbank.Models.Model;
+import dev.sch.yourbank.Utils.AppExecutors;
 import dev.sch.yourbank.Utils.DatabaseManager;
-import dev.sch.yourbank.Views.ViewFactory;
 import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.stage.Stage;
-import org.kordamp.bootstrapfx.BootstrapFX;
 
 public class App extends Application {
     @Override
@@ -24,7 +20,12 @@ public class App extends Application {
 
     @Override
     public void stop() throws Exception {
-        DatabaseManager.closeConnection();
+        System.out.println("shutting down application");
+        AppExecutors.setDBShutdownCallback(()->{
+            System.out.println("closing db connection");
+            DatabaseManager.closeConnection();
+        });
+        AppExecutors.shutdownDBExecutor();
         super.stop();
     }
 }

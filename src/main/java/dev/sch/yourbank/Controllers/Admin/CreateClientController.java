@@ -1,5 +1,6 @@
 package dev.sch.yourbank.Controllers.Admin;
 
+import dev.sch.yourbank.Utils.AppExecutors;
 import dev.sch.yourbank.Utils.BCryptUtil;
 import dev.sch.yourbank.Utils.DatabaseManager;
 import dev.sch.yourbank.Utils.RupiahFieldUtil;
@@ -127,9 +128,7 @@ public class CreateClientController implements Initializable {
             errorLabel.setVisible(true);
         });
 
-        Thread thread = new Thread(task);
-        thread.setDaemon(true);
-        thread.start();
+        AppExecutors.getDBExecutor().execute(task);
     }
 
     private String createPayeeAddress(){
