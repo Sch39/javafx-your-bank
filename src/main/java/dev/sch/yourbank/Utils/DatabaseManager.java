@@ -1,6 +1,9 @@
 package dev.sch.yourbank.Utils;
 
+import dev.sch.yourbank.Models.Client;
+
 import java.sql.*;
+import java.time.LocalDate;
 
 public class DatabaseManager {
     private static Connection connection;
@@ -24,27 +27,35 @@ public class DatabaseManager {
     /*
     Client
      */
-    public static ResultSet getClientData(String payeeAddress, String password) {
-        ResultSet resultSet = null;
-        PreparedStatement preparedStatement = null;
+    public static Client getClientData(String payeeAddress, String password) {
+        Client client = null;
 
-        try{
-            String query = """
+        String query = """
                     SELECT *
                     FROM Clients
                     WHERE PayeeAddress=? AND Password=? ;
                     """;
-            preparedStatement = getConnection().prepareStatement(query);
+        try(PreparedStatement preparedStatement = getConnection().prepareStatement(query)){
             preparedStatement.setString(1, payeeAddress);
             preparedStatement.setString(2, password);
 
-            resultSet = preparedStatement.executeQuery();
-        System.out.println("resultSet: "+resultSet.getFetchSize());
+            try(ResultSet resultSet = preparedStatement.executeQuery()) {
+                if (resultSet.next()) {
+                    client = new Client();
+                    client.fNameProperty().set(resultSet.getString("FirstName"));
+                    client.lNameProperty().set(resultSet.getString("LastName"));
+                    client.payeeAddressProperty().set(resultSet.getString("PayeeAddress"));
+
+                    LocalDate date = LocalDate.parse(resultSet.getString("Date"));
+                    client.dateCreatedProperty().set(date);
+
+                }
+            }
         }catch (SQLException e){
             e.printStackTrace();
         }
 
-        return resultSet;
+        return client;
     }
 
     /*

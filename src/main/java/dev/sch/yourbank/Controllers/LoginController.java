@@ -3,7 +3,6 @@ package dev.sch.yourbank.Controllers;
 import dev.sch.yourbank.Models.Model;
 import dev.sch.yourbank.Views.AccountType;
 import javafx.animation.PauseTransition;
-import javafx.animation.Timeline;
 import javafx.collections.FXCollections;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
@@ -44,7 +43,7 @@ public class LoginController implements Initializable {
 
         if (selectedType == AccountType.CLIENT) {
             Model.getInstance()
-                    .loginCLient(payeeAddressField.getText(), passwordField.getText());
+                    .loginClient(payeeAddressField.getText(), passwordField.getText());
             System.out.println("payee address: " + payeeAddressField.getText()+", password: "+passwordField.getText());
             if (Model.getInstance().isClientLoggedIn()){
                 Model.getInstance().getViewFactory().showClientWindow();
