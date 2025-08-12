@@ -87,9 +87,11 @@ public class ViewFactory {
 
     public void setSelectedClientMenu(ClientMenuItem menuItem) {
         AnchorPane result = switch (menuItem) {
-            case DASHBOARD -> getDashboardView();
             case TRANSACTIONS ->  getTransactionView();
             case ACCOUNTS ->  getAccountView();
+            case PROFILE -> null;
+            case LOGOUT -> null;
+            default ->  getDashboardView();
         };
         this.selectedClientMenu.set(result);
     }
@@ -101,7 +103,9 @@ public class ViewFactory {
     public enum ClientMenuItem {
         DASHBOARD,
         TRANSACTIONS,
-        ACCOUNTS;
+        ACCOUNTS,
+        PROFILE,
+        LOGOUT;
     }
 
     /*

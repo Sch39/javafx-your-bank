@@ -49,9 +49,6 @@ public class Model {
     public boolean isClientLoggedIn() {
         return isClientLoggedIn;
     }
-    public void setClientLoggedIn(boolean isClientLoggedIn) {
-        this.isClientLoggedIn = isClientLoggedIn;
-    }
 
     public Client getClient() {
         return client;
@@ -66,6 +63,10 @@ public class Model {
         }
     }
 
+    public void clearClientLoginSession() {
+        client = null;
+        isClientLoggedIn = false;
+    }
     /*
     admin method
      */
@@ -83,4 +84,8 @@ public class Model {
             isAdminLoggedIn = true;
         }
     }
+
+    /*
+    Utilities
+     */
 }

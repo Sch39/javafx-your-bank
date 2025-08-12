@@ -49,10 +49,13 @@ public class ClientMenuController implements Initializable {
                 selectMenu(accountItem, ViewFactory.ClientMenuItem.ACCOUNTS));
 
         profileItem.setOnAction(evt ->
-                selectMenu(profileItem, ViewFactory.ClientMenuItem.DASHBOARD));
+                selectMenu(profileItem, ViewFactory.ClientMenuItem.PROFILE));
 
         logoutItem.setOnAction(evt ->
-                selectMenu(logoutItem, ViewFactory.ClientMenuItem.TRANSACTIONS));
+        {
+            selectMenu(logoutItem, ViewFactory.ClientMenuItem.LOGOUT);
+            onLogout();
+        });
     }
 
     private void selectMenu(Button selectedButton, ViewFactory.ClientMenuItem menuItem) {
@@ -63,7 +66,14 @@ public class ClientMenuController implements Initializable {
         }
 
         Model.getInstance().getViewFactory().setSelectedClientMenu(menuItem);
-
         System.out.println("Navigating to: " + menuItem);
+    }
+
+    private void onLogout() {
+        Model.getInstance()
+                        .clearClientLoginSession();
+        Model.getInstance()
+                .getViewFactory()
+                .showLoginWindow();
     }
 }
