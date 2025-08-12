@@ -4,6 +4,7 @@ import dev.sch.yourbank.Utils.BCryptUtil;
 import dev.sch.yourbank.Utils.DatabaseManager;
 import dev.sch.yourbank.Utils.RupiahFieldUtil;
 import javafx.application.Platform;
+import javafx.concurrent.Task;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
@@ -51,59 +52,83 @@ public class CreateClientController implements Initializable {
         });
 
         createClientButton.setOnAction(event -> {
-            Platform.runLater(this::createClientAndAccounts);
+            createClientAndAccounts();
         });
     }
 
     private void createClientAndAccounts(){
         createClientButton.setDisable(true);
-        try(Connection conn = DatabaseManager.getConnection()) {
-            String pAddress = pAddressField.getText();
-            String checkingAccNumber = "CHK"+System.currentTimeMillis();
-            double checkingAccBalance = RupiahFieldUtil.getNumericValue(checkingAccBalField);
-            String savingsAccNumber = "SVG"+System.currentTimeMillis();
-            double savingsAccBalance = RupiahFieldUtil.getNumericValue(savingsAccBalField);
-            conn.setAutoCommit(false);
+        errorLabel.setVisible(false);
+        successLabel.setVisible(false);
 
-            try {
-                DatabaseManager.createClient(
-                        conn,
-                        fNameField.getText(),
-                        lNameField.getText(),
-                        BCryptUtil.hashPassword(passwordField.getText()),
-                        pAddress,
-                        LocalDate.now()
-                );
-                DatabaseManager.createCheckingAccount(
-                        conn,
-                        pAddress,
-                        checkingAccNumber,
-                        10,
-                        checkingAccBalance
-                );
-                DatabaseManager.createSavingAccount(
-                        conn,
-                        pAddress,
-                        savingsAccNumber,
-                        50,
-                        savingsAccBalance
-                );
-            conn.commit();
-            successLabel.setVisible(true);
-            }catch(SQLException e){
-                conn.rollback();
-                errorLabel.setVisible(true);
-                e.printStackTrace();
-            }finally {
-                conn.setAutoCommit(true);
+        Task<Boolean> task = new Task<>() {
+            @Override
+            protected Boolean call() {
+                Connection conn = DatabaseManager.getConnection();
+                try {
+                    String pAddress = pAddressField.getText();
+                    String checkingAccNumber = "CHK" + System.currentTimeMillis();
+                    double checkingAccBalance = RupiahFieldUtil.getNumericValue(checkingAccBalField);
+                    String savingsAccNumber = "SVG" + System.currentTimeMillis();
+                    double savingsAccBalance = RupiahFieldUtil.getNumericValue(savingsAccBalField);
+
+                    conn.setAutoCommit(false);
+                    try {
+                        DatabaseManager.createClient(
+                                conn,
+                                fNameField.getText(),
+                                lNameField.getText(),
+                                BCryptUtil.hashPassword(passwordField.getText()),
+                                pAddress,
+                                LocalDate.now()
+                        );
+                        DatabaseManager.createCheckingAccount(
+                                conn,
+                                pAddress,
+                                checkingAccNumber,
+                                10,
+                                checkingAccBalance
+                        );
+                        DatabaseManager.createSavingAccount(
+                                conn,
+                                pAddress,
+                                savingsAccNumber,
+                                50,
+                                savingsAccBalance
+                        );
+                        conn.commit();
+                        return true;
+                    } catch (SQLException e) {
+                        conn.rollback();
+                        e.printStackTrace();
+                        return false;
+                    } finally {
+                        conn.setAutoCommit(true);
+                    }
+                } catch (SQLException e) {
+                    e.printStackTrace();
+                    return false;
+                }
             }
+        };
 
-        } catch (SQLException e) {
+        task.setOnSucceeded(e -> {
+            createClientButton.setDisable(false);
+            if (task.getValue()) {
+                successLabel.setVisible(true);
+            } else {
+                errorLabel.setVisible(true);
+            }
+        });
+
+        task.setOnFailed(e -> {
+            createClientButton.setDisable(false);
             errorLabel.setVisible(true);
-            e.printStackTrace();
-        }
+        });
 
-        createClientButton.setDisable(false);
+        Thread thread = new Thread(task);
+        thread.setDaemon(true);
+        thread.start();
     }
 
     private String createPayeeAddress(){

@@ -90,7 +90,7 @@
     -fx-font-size: 12px;
 }
 .success-label {
-    -fx-text-fill: rgba(250, 251, 252, 0.52);
+    -fx-text-fill: rgb(133, 111, 111);
     -fx-font-size: 12px;
 }
 

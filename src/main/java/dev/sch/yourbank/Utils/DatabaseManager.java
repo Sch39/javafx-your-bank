@@ -96,7 +96,7 @@ public class DatabaseManager {
 
             int rowsInserted = preparedStatement.executeUpdate();
             if (rowsInserted > 0) {
-                System.out.println(query + " rows inserted");
+                System.out.println("created client");
             }
         }
     }
@@ -114,7 +114,7 @@ public class DatabaseManager {
 
             int rowsInserted = preparedStatement.executeUpdate();
             if (rowsInserted > 0) {
-                System.out.println(query + " rows inserted");
+                System.out.println("created checking account");
             }
         }
     }
@@ -131,7 +131,7 @@ public class DatabaseManager {
 
             int rowsInserted = preparedStatement.executeUpdate();
             if (rowsInserted > 0) {
-                System.out.println(query + " rows inserted");
+                System.out.println("created saving account");
             }
         }
     }
@@ -154,5 +154,15 @@ public class DatabaseManager {
         }
 
         return count;
+    }
+    public static void closeConnection() {
+        Connection conn = getConnection();
+        try {
+            if (conn != null) {
+                conn.close();
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 }

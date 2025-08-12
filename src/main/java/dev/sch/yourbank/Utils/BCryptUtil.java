@@ -3,7 +3,7 @@ package dev.sch.yourbank.Utils;
 import org.mindrot.jbcrypt.BCrypt;
 
 public class BCryptUtil {
-    private static int saltSize = 18;
+    private static int saltSize = 12;
 
     public static String hashPassword(String password) {
         return BCrypt.hashpw(password, BCrypt.gensalt(saltSize));

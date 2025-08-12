@@ -1,6 +1,7 @@
 package dev.sch.yourbank;
 
 import dev.sch.yourbank.Models.Model;
+import dev.sch.yourbank.Utils.DatabaseManager;
 import dev.sch.yourbank.Views.ViewFactory;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -19,5 +20,11 @@ public class App extends Application {
 
     public static void main(String[] args) {
         launch(args);
+    }
+
+    @Override
+    public void stop() throws Exception {
+        DatabaseManager.closeConnection();
+        super.stop();
     }
 }
