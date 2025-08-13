@@ -2,6 +2,7 @@ package dev.sch.yourbank.Views;
 
 import dev.sch.yourbank.Controllers.Admin.AdminController;
 import dev.sch.yourbank.Controllers.Client.ClientController;
+import dev.sch.yourbank.Controllers.SplashController;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.fxml.FXMLLoader;
@@ -9,6 +10,7 @@ import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 
 import java.io.IOException;
 import java.util.Objects;
@@ -33,6 +35,25 @@ public class ViewFactory {
 
     public void setPrimaryStage(Stage primaryStage) {
         this.primaryStage = primaryStage;
+    }
+
+    /*
+    Splash Screen
+     */
+    public void showSplashScreen(Stage stage){
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/dev/sch/yourbank/Fxml/Splash.fxml"));
+        SplashController  splashController = new SplashController();
+        loader.setController(splashController);
+        try {
+            Scene scene = new Scene(loader.load());
+            stage.initStyle(StageStyle.UNDECORATED);
+            stage.setScene(scene);
+            stage.centerOnScreen();
+            stage.show();
+            splashController.playSplash(stage, this::showLoginWindow);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     /*

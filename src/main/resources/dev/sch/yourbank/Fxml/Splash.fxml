@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.shape.Rectangle?>
+
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.control.Label?>
+<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           prefWidth="400" prefHeight="300" style="-fx-background-color: white;">
+    <Rectangle width="400" height="300" arcWidth="20" arcHeight="20" fill="#f0f0f0"/>
+
+    <VBox alignment="CENTER" spacing="15.0">
+        <ImageView fx:id="logoImage" fitWidth="120" fitHeight="120" preserveRatio="true">
+            <Image url="@../Images/app-icon.png"/>
+        </ImageView>
+        <Text style="-fx-font-weight: bold; -fx-font-size: 28px; -fx-fill: #333333;" text="Your Bank"/>
+<!--        <ProgressBar prefWidth="200.0" progress="0.0" visible="false"/>-->
+<!--        <Label fx:id="loadingText" text="Loading..." visible="false">-->
+<!--            <font>-->
+<!--                <Font size="14.0"/>-->
+<!--            </font>-->
+<!--        </Label>-->
+    </VBox>
+</StackPane>
