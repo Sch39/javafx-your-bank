@@ -9,8 +9,11 @@ import javafx.stage.Stage;
 public class App extends Application {
     @Override
     public void start(Stage primaryStage) throws Exception {
-        Model.getInstance().getViewFactory().setPrimaryStage(primaryStage);
-        Model.getInstance().getViewFactory().showLoginWindow();
+        Model.getInstance().getViewFactory().setPrimaryStage(new Stage());
+//        Model.getInstance().getViewFactory().showLoginWindow();
+        Model.getInstance()
+                .getViewFactory()
+                .showSplashScreen(primaryStage);
 
     }
 
