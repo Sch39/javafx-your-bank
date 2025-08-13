@@ -56,8 +56,8 @@ public class AdminMenuController implements Initializable {
     private void onLogout(){
         Model.getInstance()
                 .clearAdminLoginSession();
-        Model.getInstance()
-                .getViewFactory()
-                .showLoginWindow();
+//        Model.getInstance()
+//                .getViewFactory()
+//                .showLoginWindow();
     }
 }

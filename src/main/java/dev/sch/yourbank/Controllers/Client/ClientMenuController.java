@@ -1,5 +1,6 @@
 package dev.sch.yourbank.Controllers.Client;
 
+import dev.sch.yourbank.Controllers.LoginController;
 import dev.sch.yourbank.Models.Model;
 import dev.sch.yourbank.Views.ViewFactory;
 import javafx.application.Platform;
@@ -74,6 +75,6 @@ public class ClientMenuController implements Initializable {
                         .clearClientLoginSession();
         Model.getInstance()
                 .getViewFactory()
-                .showLoginWindow();
+                .switchScene(LoginController.class);
     }
 }

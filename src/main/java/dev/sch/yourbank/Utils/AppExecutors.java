@@ -13,6 +13,13 @@ public class AppExecutors {
         t.setDaemon(false);
         return t;
     });
+    private static final AtomicInteger PRELOAD_SCENE_EXECUTOR_THREAD_COUNTER = new AtomicInteger(1);
+    private static final ExecutorService preloadSceneExecutor = Executors.newFixedThreadPool(2, r->{
+        Thread t = new Thread(r);
+        t.setName("Preload-Scene-"+PRELOAD_SCENE_EXECUTOR_THREAD_COUNTER.getAndIncrement());
+        t.setDaemon(true);
+        return t;
+    });
     private static Runnable DBShutdownCallback;
     private static boolean isShutdown = false;
 
@@ -52,5 +59,9 @@ public class AppExecutors {
             DBExecutor.shutdownNow();
             Thread.currentThread().interrupt();
         }
+    }
+
+    public static  ExecutorService getPreloadSceneExecutor() {
+        return preloadSceneExecutor;
     }
 }

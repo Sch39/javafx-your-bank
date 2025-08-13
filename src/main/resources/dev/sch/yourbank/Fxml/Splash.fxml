@@ -19,11 +19,11 @@
             <Image url="@../Images/app-icon.png"/>
         </ImageView>
         <Text style="-fx-font-weight: bold; -fx-font-size: 28px; -fx-fill: #333333;" text="Your Bank"/>
-<!--        <ProgressBar prefWidth="200.0" progress="0.0" visible="false"/>-->
-<!--        <Label fx:id="loadingText" text="Loading..." visible="false">-->
-<!--            <font>-->
-<!--                <Font size="14.0"/>-->
-<!--            </font>-->
-<!--        </Label>-->
+        <ProgressBar fx:id="progressBar" prefWidth="200.0" progress="0.0" visible="false"/>
+        <Label fx:id="loadingText" text="Loading..." visible="false">
+            <font>
+                <Font size="14.0"/>
+            </font>
+        </Label>
     </VBox>
 </StackPane>

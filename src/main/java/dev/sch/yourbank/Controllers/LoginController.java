@@ -1,5 +1,7 @@
 package dev.sch.yourbank.Controllers;
 
+import dev.sch.yourbank.Controllers.Admin.AdminController;
+import dev.sch.yourbank.Controllers.Client.ClientController;
 import dev.sch.yourbank.Models.Model;
 import dev.sch.yourbank.Views.AccountType;
 import javafx.animation.PauseTransition;
@@ -46,7 +48,7 @@ public class LoginController implements Initializable {
                     .loginClient(payeeAddressField.getText(), passwordField.getText());
 
             if (Model.getInstance().isClientLoggedIn()){
-                Model.getInstance().getViewFactory().showClientWindow();
+                Model.getInstance().getViewFactory().switchScene(ClientController.class);
             }else {
                 errorMessage.setText("PayeeAddress and password are incorrect!");
                 errorMessage.setVisible(true);
@@ -61,7 +63,7 @@ public class LoginController implements Initializable {
             Model.getInstance()
                     .loginAdmin(payeeAddressField.getText(), passwordField.getText());
             if (Model.getInstance().isAdminLoggedIn()){
-                Model.getInstance().getViewFactory().showAdminWindow();
+                Model.getInstance().getViewFactory().switchScene(AdminController.class);
             }else {
                 errorMessage.setText("Username and password are incorrect!");
                 errorMessage.setVisible(true);

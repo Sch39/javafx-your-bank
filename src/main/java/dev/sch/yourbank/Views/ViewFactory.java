@@ -2,7 +2,9 @@ package dev.sch.yourbank.Views;
 
 import dev.sch.yourbank.Controllers.Admin.AdminController;
 import dev.sch.yourbank.Controllers.Client.ClientController;
+import dev.sch.yourbank.Controllers.LoginController;
 import dev.sch.yourbank.Controllers.SplashController;
+import dev.sch.yourbank.Utils.AppExecutors;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.fxml.FXMLLoader;
@@ -13,106 +15,163 @@ import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 
 import java.io.IOException;
-import java.util.Objects;
+import java.util.*;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Future;
 
 public class ViewFactory {
-//    client
-    private AnchorPane dashboardView;
-    private AnchorPane transactionView;
-    private AnchorPane accountView;
-    private final ObjectProperty<AnchorPane> selectedClientMenu = new SimpleObjectProperty<>();
+    private final Map<Class<?>, Scene> preloadScenes = new HashMap<>();
 
-//    admin
-    private AnchorPane createClientView;
-    private AnchorPane clientsView;
-    private AnchorPane depositView;
+    private final Map<String, AnchorPane> preloadSubviews = new HashMap<>();
+
+    // Property menu
+    private final ObjectProperty<AnchorPane> selectedClientMenu = new SimpleObjectProperty<>();
     private final ObjectProperty<AnchorPane> selectedAdminMenu = new SimpleObjectProperty<>();
 
     private Stage primaryStage;
 
-    public ViewFactory() {
-    }
+    public ViewFactory() {}
 
     public void setPrimaryStage(Stage primaryStage) {
         this.primaryStage = primaryStage;
     }
 
     /*
-    Splash Screen
+     * Splash Screen + Preload
      */
-    public void showSplashScreen(Stage stage){
+    public void showSplashScreen(Stage stage) {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/dev/sch/yourbank/Fxml/Splash.fxml"));
-        SplashController  splashController = new SplashController();
+        SplashController splashController = new SplashController();
         loader.setController(splashController);
+
         try {
             Scene scene = new Scene(loader.load());
             stage.initStyle(StageStyle.UNDECORATED);
             stage.setScene(scene);
             stage.centerOnScreen();
             stage.show();
-            splashController.playSplash(stage, this::showLoginWindow);
+
+            HashMap<Class<?>, String> scenesToPreload = new HashMap<>() {{
+                put(LoginController.class, "/dev/sch/yourbank/Fxml/Login.fxml");
+                put(ClientController.class, "/dev/sch/yourbank/Fxml/Client/Client.fxml");
+                put(AdminController.class, "/dev/sch/yourbank/Fxml/Admin/Admin.fxml");
+            }};
+
+            HashMap<String, String> subviewsToPreload = new HashMap<>() {{
+                // Client
+                put("dashboard", "/dev/sch/yourbank/Fxml/Client/Dashboard.fxml");
+                put("transactions", "/dev/sch/yourbank/Fxml/Client/Transactions.fxml");
+                put("accounts", "/dev/sch/yourbank/Fxml/Client/Accounts.fxml");
+
+                // Admin
+                put("createClient", "/dev/sch/yourbank/Fxml/Admin/CreateClient.fxml");
+                put("clients", "/dev/sch/yourbank/Fxml/Admin/Clients.fxml");
+                put("deposit", "/dev/sch/yourbank/Fxml/Admin/Deposit.fxml");
+            }};
+
+            int totalTasks = scenesToPreload.size() + subviewsToPreload.size();
+            splashController.setTotalTasks(totalTasks);
+
+            ExecutorService executorService = AppExecutors.getPreloadSceneExecutor();
+            List<Future<Void>> futures = new ArrayList<>();
+
+            for (Map.Entry<Class<?>, String> entry : scenesToPreload.entrySet()) {
+                futures.add(executorService.submit(() -> {
+                    preloadScene(entry.getKey(), entry.getValue());
+                    splashController.updateProgress("Loaded: " + entry.getKey().getSimpleName());
+                    return null;
+                }));
+            }
+
+            for (Map.Entry<String, String> entry : subviewsToPreload.entrySet()) {
+                futures.add(executorService.submit(() -> {
+                    preloadSubview(entry.getKey(), entry.getValue());
+                    splashController.updateProgress("Loaded subview: " + entry.getKey());
+                    return null;
+                }));
+            }
+
+            splashController.playSplash(stage, () -> {
+                waitForPreloadDone(futures);
+                primaryStage.setScene(preloadScenes.get(LoginController.class));
+                primaryStage.centerOnScreen();
+                primaryStage.show();
+            });
+
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
 
     /*
-    Client Section
+     * Preload Scene Utama
      */
-    public void showClientWindow() {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/dev/sch/yourbank/Fxml/Client/Client.fxml"));
-        ClientController controller = new ClientController();
-        loader.setController(controller);
-
-        createStage(loader, "Client");
+    private void preloadScene(Class<?> clazz, String fxmlPath) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
+            loader.setController(clazz.getDeclaredConstructor().newInstance());
+            Scene scene = new Scene(loader.load());
+            synchronized (preloadScenes) {
+                preloadScenes.put(clazz, scene);
+            }
+            System.out.println("Preload scene: " + clazz.getSimpleName());
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
-    public AnchorPane getDashboardView() {
-        if (dashboardView == null) {
-            try{
-                dashboardView = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/dev/sch/yourbank/Fxml/Client/Dashboard.fxml")));
-            }catch (Exception e){
+    /*
+     * Preload Sub-view
+     */
+    private void preloadSubview(String key, String fxmlPath) {
+        try {
+            AnchorPane pane = FXMLLoader.load(Objects.requireNonNull(getClass().getResource(fxmlPath)));
+            synchronized (preloadSubviews) {
+                preloadSubviews.put(key, pane);
+            }
+            System.out.println("Preload subview: " + key);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    /*
+     * Tunggu preload selesai
+     */
+    private void waitForPreloadDone(List<Future<Void>> futures) {
+        for (Future<Void> future : futures) {
+            try {
+                future.get();
+            } catch (Exception e) {
                 e.printStackTrace();
             }
         }
-        return dashboardView;
+    }
+
+    /*
+     * Client Section
+     */
+    public AnchorPane getDashboardView() {
+        return preloadSubviews.getOrDefault("dashboard",
+                loadOnDemand("/dev/sch/yourbank/Fxml/Client/Dashboard.fxml"));
     }
 
     public AnchorPane getTransactionView() {
-        if (transactionView == null) {
-            try {
-                transactionView = new FXMLLoader(getClass().getResource("/dev/sch/yourbank/Fxml/Client/Transactions.fxml")).load();
-            }catch (Exception e){
-                e.printStackTrace();
-            }
-        }
-
-        return transactionView;
+        return preloadSubviews.getOrDefault("transactions",
+                loadOnDemand("/dev/sch/yourbank/Fxml/Client/Transactions.fxml"));
     }
+
     public AnchorPane getAccountView() {
-        if (accountView == null) {
-            try {
-                accountView = new FXMLLoader(getClass().getResource("/dev/sch/yourbank/Fxml/Client/Accounts.fxml")).load();
-            }catch (Exception e){
-                e.printStackTrace();
-            }
-        }
-
-        return accountView;
-    }
-
-    public void showLoginWindow() {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/dev/sch/yourbank/Fxml/Login.fxml"));
-        createStage(loader, "Login Form");
+        return preloadSubviews.getOrDefault("accounts",
+                loadOnDemand("/dev/sch/yourbank/Fxml/Client/Accounts.fxml"));
     }
 
     public void setSelectedClientMenu(ClientMenuItem menuItem) {
         AnchorPane result = switch (menuItem) {
-            case TRANSACTIONS ->  getTransactionView();
-            case ACCOUNTS ->  getAccountView();
-            case PROFILE -> null;
-            case LOGOUT -> null;
-            default ->  getDashboardView();
+            case TRANSACTIONS -> getTransactionView();
+            case ACCOUNTS -> getAccountView();
+            case PROFILE, LOGOUT -> null;
+            default -> getDashboardView();
         };
         this.selectedClientMenu.set(result);
     }
@@ -126,66 +185,38 @@ public class ViewFactory {
         TRANSACTIONS,
         ACCOUNTS,
         PROFILE,
-        LOGOUT;
+        LOGOUT
     }
 
     /*
-    Admin Section
+     * Admin Section
      */
-    public void showAdminWindow() {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/dev/sch/yourbank/Fxml/Admin/Admin.fxml"));
-        AdminController controller = new AdminController();
-        loader.setController(controller);
-
-        createStage(loader, "Admin");
-    }
-
     public AnchorPane getCreateClientView() {
-        if (createClientView == null) {
-            try {
-                createClientView = new FXMLLoader(getClass().getResource("/dev/sch/yourbank/Fxml/Admin/CreateClient.fxml")).load();
-            }catch (Exception e){
-                e.printStackTrace();
-            }
-        }
-
-        return createClientView;
+        return preloadSubviews.getOrDefault("createClient",
+                loadOnDemand("/dev/sch/yourbank/Fxml/Admin/CreateClient.fxml"));
     }
 
     public AnchorPane getClientsView() {
-        if (clientsView == null) {
-            try {
-                clientsView = new FXMLLoader(getClass().getResource("/dev/sch/yourbank/Fxml/Admin/Clients.fxml")).load();
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-        }
-
-        return clientsView;
+        return preloadSubviews.getOrDefault("clients",
+                loadOnDemand("/dev/sch/yourbank/Fxml/Admin/Clients.fxml"));
     }
-    public AnchorPane getDepositView() {
-        if (depositView == null) {
-            try {
-                depositView = new FXMLLoader(getClass().getResource("/dev/sch/yourbank/Fxml/Admin/Deposit.fxml")).load();
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-        }
 
-        return depositView;
+    public AnchorPane getDepositView() {
+        return preloadSubviews.getOrDefault("deposit",
+                loadOnDemand("/dev/sch/yourbank/Fxml/Admin/Deposit.fxml"));
     }
 
     public void setSelectedAdminMenu(AdminMenuItem menuItem) {
-        AnchorPane result = switch (menuItem){
+        AnchorPane result = switch (menuItem) {
             case LIST_CLIENTS -> getClientsView();
             case DEPOSIT -> getDepositView();
-            case LOGOUT ->  null;
+            case LOGOUT -> null;
             default -> getCreateClientView();
         };
         this.selectedAdminMenu.set(result);
     }
 
-    public ObjectProperty<AnchorPane>  getSelectedAdminMenuProperty() {
+    public ObjectProperty<AnchorPane> getSelectedAdminMenuProperty() {
         return this.selectedAdminMenu;
     }
 
@@ -195,31 +226,43 @@ public class ViewFactory {
         DEPOSIT,
         LOGOUT
     }
+
     /*
-    Utils Section
+     * Utils
      */
+    private AnchorPane loadOnDemand(String fxmlPath) {
+        try {
+            return FXMLLoader.load(Objects.requireNonNull(getClass().getResource(fxmlPath)));
+        } catch (IOException e) {
+            e.printStackTrace();
+            return new AnchorPane();
+        }
+    }
+
     private void createStage(FXMLLoader loader, String title) {
         if (primaryStage == null) {
             primaryStage = new Stage();
         }
-        Scene scene = null;
         try {
-            scene = new Scene(loader.load());
+            Scene scene = new Scene(loader.load());
+            primaryStage.getIcons().clear();
+            primaryStage.getIcons().add(new Image(
+                    Objects.requireNonNull(getClass().getResourceAsStream("/dev/sch/yourbank/Images/app-icon.png"))));
+            primaryStage.setScene(scene);
+            primaryStage.setTitle(title);
+            primaryStage.centerOnScreen();
+            primaryStage.show();
         } catch (IOException e) {
             e.printStackTrace();
-        }catch (Exception e){
-            e.printStackTrace();
         }
-        primaryStage.getIcons().clear();
-        primaryStage.getIcons().add(new Image(Objects.requireNonNull(getClass().getResourceAsStream("/dev/sch/yourbank/Images/app-icon.png"))));
-        primaryStage.setScene(scene);
-        primaryStage.setTitle(title);
-        primaryStage.centerOnScreen();
-        primaryStage.show();
-
     }
 
     public void closeStage(Stage stage) {
         stage.close();
+    }
+
+    public void switchScene(Class<?> controllerClass) {
+        primaryStage.setScene(preloadScenes.get(controllerClass));
+        primaryStage.centerOnScreen();
     }
 }
