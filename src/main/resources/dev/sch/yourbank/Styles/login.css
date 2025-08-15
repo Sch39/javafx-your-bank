@@ -17,11 +17,17 @@
 .login-card {
     -fx-background-color: white;
     -fx-padding: 25;
-    -fx-spacing: 12;
     -fx-border-radius: 10;
     -fx-background-radius: 10;
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 10, 0.1, 0, 4);
     -fx-min-width: 320px;
+}
+
+.login-card > VBox {
+    -fx-spacing: 2;
+}
+.login-card {
+    -fx-spacing: 0;
 }
 
 /* TextField, ChoiceBox */
@@ -115,6 +121,9 @@
     -fx-text-fill: white;
 }
 
-.text-danger {
-    -fx-fill: red;
+.label-danger {
+    -fx-text-fill: red;
+}
+.label-success {
+    -fx-text-fill: #116e11;
 }

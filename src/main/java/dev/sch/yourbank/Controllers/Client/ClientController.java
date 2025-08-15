@@ -1,10 +1,10 @@
 package dev.sch.yourbank.Controllers.Client;
 
+import dev.sch.yourbank.Controllers.LoginController;
 import dev.sch.yourbank.Models.Model;
-import dev.sch.yourbank.Views.ViewFactory;
+import dev.sch.yourbank.Utils.UIHelpers;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.BorderPane;
@@ -19,6 +19,7 @@ public class ClientController implements Initializable {
     private ScrollPane clientCenterContainer;
     @FXML
     private ClientMenuController clientMenuController;
+    private LoginController loginController;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -33,6 +34,26 @@ public class ClientController implements Initializable {
                         System.out.println("client center not selected");
                     }
                 });
+        loginController = Model.getInstance()
+                        .getViewFactory()
+                                .getController(LoginController.class);
+        clientMenuController.setOnLogoutRequest(()->{
+           if (loginController != null) {
+               Label loginMessage = loginController
+                       .loginMessageProperty();
+               UIHelpers.showStatusWithDelay(loginMessage, "Successfully logout",
+                       2.5,
+                       label -> {
+                           label.getStyleClass().remove("label-danger");
+                           label.getStyleClass().add("label-success");
+                       },
+                       label -> {
+                           label.getStyleClass().remove("label-success");
+                       });
+           }else {
+               System.out.println("loginController is null");
+           }
+        });
     }
     public ClientMenuController getClientMenuController() {
         return clientMenuController;

@@ -21,6 +21,7 @@ public class ClientMenuController implements Initializable {
     public Button logoutItem;
 
     private List<Button> menuButtons;
+    private Runnable onLogoutRequest;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -55,8 +56,10 @@ public class ClientMenuController implements Initializable {
         logoutItem.setOnAction(evt ->
         {
             selectMenu(logoutItem, ViewFactory.ClientMenuItem.LOGOUT);
-//            menuButtons.forEach(b -> b.getStyleClass().remove("selected"));
             onLogout();
+            if (onLogoutRequest != null) {
+                onLogoutRequest.run();
+            }
         });
     }
 
@@ -98,5 +101,9 @@ public class ClientMenuController implements Initializable {
         Model.getInstance()
                 .getViewFactory()
                 .switchScene(LoginController.class);
+    }
+
+    public void setOnLogoutRequest(Runnable onLogoutRequest) {
+        this.onLogoutRequest = onLogoutRequest;
     }
 }

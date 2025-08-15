@@ -19,6 +19,7 @@ public class AdminMenuController implements Initializable {
     public Button logoutItem;
 
     List<Button> menuButtons;
+    private Runnable onLogoutRequest;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -41,6 +42,9 @@ public class AdminMenuController implements Initializable {
         logoutItem.setOnAction(event -> {
             selectMenu(logoutItem, ViewFactory.AdminMenuItem.LOGOUT);
             onLogout();
+            if (onLogoutRequest != null) {
+                onLogoutRequest.run();
+            }
         });
     }
 
@@ -81,5 +85,9 @@ public class AdminMenuController implements Initializable {
         Model.getInstance()
                 .getViewFactory()
                 .switchScene(LoginController.class);
+    }
+
+    public void setOnLogoutRequest(Runnable onLogoutRequest) {
+        this.onLogoutRequest = onLogoutRequest;
     }
 }

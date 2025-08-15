@@ -1,17 +1,16 @@
 package dev.sch.yourbank.Controllers;
 
+import dev.sch.yourbank.Utils.UIHelpers;
+import dev.sch.yourbank.Utils.Validators;
 import dev.sch.yourbank.components.DelayedPasswordFieldWithEye;
 import dev.sch.yourbank.Controllers.Admin.AdminController;
 import dev.sch.yourbank.Controllers.Client.ClientController;
 import dev.sch.yourbank.Models.Model;
 import dev.sch.yourbank.Views.AccountType;
-import javafx.animation.PauseTransition;
 import javafx.collections.FXCollections;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.text.Text;
-import javafx.util.Duration;
 
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -21,8 +20,11 @@ public class LoginController implements Initializable {
     public TextField payeeAddressField;
     public DelayedPasswordFieldWithEye passwordField;
     public Button submitButton;
-    public Text errorMessage;
     public Label payeeAddressLabel;
+
+    public Label loginMessage;
+    public Label payeeAddressState;
+    public Label passwordState;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -35,14 +37,27 @@ public class LoginController implements Initializable {
         });
         setFieldAndLabelBasedAccountType(accountChoiceBox.getValue());
         submitButton.setOnAction(event -> {
-            onLogin();
+            oSubmit();
         });
     }
 
-    private void onLogin(){
+    private void oSubmit(){
+        if (!Validators.isNotEmpty(payeeAddressField.getText())) {
+            if (accountChoiceBox.getValue() == AccountType.CLIENT) {
+                UIHelpers.showStatusWithDelay(payeeAddressState, "Payee Address can't empty", 1.5);
+                return;
+            }
+            UIHelpers.showStatusWithDelay(payeeAddressState, "Username can't empty", 1.5);
+            return;
+        }
+        if (!Validators.isNotEmpty(passwordField.getPassword())) {
+            UIHelpers.showStatusWithDelay(passwordState, "Password can't empty", 1.5);
+            return;
+        }
+
         AccountType selectedType = accountChoiceBox.getValue();
         if (selectedType == null) {
-            errorMessage.setText("Please select account type!");
+            UIHelpers.showStatusWithDelay(loginMessage, "Please Select Account Type", 1.5);
             return;
         }
 
@@ -55,14 +70,12 @@ public class LoginController implements Initializable {
                         .getViewFactory()
                         .switchScene(ClientController.class);
             }else {
-                errorMessage.setText("PayeeAddress and password are incorrect!");
-                errorMessage.setVisible(true);
-                PauseTransition delay = new PauseTransition(Duration.seconds(1.5));
-                delay.setOnFinished(event -> {
-                    errorMessage.setVisible(false);
-                    errorMessage.setText(null);
+                UIHelpers.showStatusWithDelay(loginMessage, "PayeeAddress or password are incorrect!", 2, label -> {
+                    label.getStyleClass().remove("label-success");
+                    label.getStyleClass().add("label-danger");
+                },label -> {
+                    label.getStyleClass().remove("label-danger");
                 });
-                delay.play();
             }
         } else {
             Model.getInstance()
@@ -70,14 +83,12 @@ public class LoginController implements Initializable {
             if (Model.getInstance().isAdminLoggedIn()){
                 Model.getInstance().getViewFactory().switchScene(AdminController.class);
             }else {
-                errorMessage.setText("Username and password are incorrect!");
-                errorMessage.setVisible(true);
-                PauseTransition delay = new PauseTransition(Duration.seconds(1.5));
-                delay.setOnFinished(event -> {
-                    errorMessage.setVisible(false);
-                    errorMessage.setText(null);
+                UIHelpers.showStatusWithDelay(loginMessage, "Username or password are incorrect!", 2, label -> {
+                    label.getStyleClass().remove("label-success");
+                    label.getStyleClass().add("label-danger");
+                },label -> {
+                    label.getStyleClass().remove("label-danger");
                 });
-                delay.play();
             }
         }
     }
@@ -100,5 +111,9 @@ public class LoginController implements Initializable {
     }
     public void requestFocusAccountType(MouseEvent mouseEvent) {
         accountChoiceBox.show();
+    }
+
+    public Label loginMessageProperty() {
+        return loginMessage;
     }
 }
