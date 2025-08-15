@@ -24,17 +24,23 @@
     -fx-min-width: 320px;
 }
 
-/* TextField, PasswordField, ChoiceBox */
-.text-field, .password-field, .choice-box {
+/* TextField, ChoiceBox */
+.text-field, .choice-box {
     -fx-background-radius: 6;
     -fx-border-radius: 6;
     -fx-padding: 8 12;
     -fx-border-color: #ccc;
     -fx-border-width: 1;
 }
+.password-field .button{
+    -fx-background-color: transparent;
+}
+.password-field .button:hover{
+    -fx-cursor: hand;
+}
 
 /* Button style */
-.button {
+#submitButton {
     -fx-background-color: #007bff;
     -fx-text-fill: white;
     -fx-font-weight: bold;
@@ -42,7 +48,7 @@
     -fx-cursor: hand;
 }
 
-.button:hover {
+#submitButton:hover {
     -fx-background-color: #0056b3;
 }
 

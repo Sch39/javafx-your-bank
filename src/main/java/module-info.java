@@ -18,6 +18,7 @@ module dev.sch.yourbank {
     opens dev.sch.yourbank.Controllers to javafx.fxml;
     opens dev.sch.yourbank.Controllers.Client to javafx.fxml;
     opens dev.sch.yourbank.Controllers.Admin to javafx.fxml;
+    opens dev.sch.yourbank.components to javafx.fxml;
 
     exports dev.sch.yourbank;
     exports dev.sch.yourbank.Controllers;
@@ -25,4 +26,5 @@ module dev.sch.yourbank {
     exports dev.sch.yourbank.Controllers.Admin;
     exports dev.sch.yourbank.Models;
     exports dev.sch.yourbank.Views;
+    exports dev.sch.yourbank.components;
 }

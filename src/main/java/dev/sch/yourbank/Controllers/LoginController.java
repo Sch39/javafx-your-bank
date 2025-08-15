@@ -1,10 +1,10 @@
 package dev.sch.yourbank.Controllers;
 
+import dev.sch.yourbank.components.DelayedPasswordFieldWithEye;
 import dev.sch.yourbank.Controllers.Admin.AdminController;
 import dev.sch.yourbank.Controllers.Client.ClientController;
 import dev.sch.yourbank.Models.Model;
 import dev.sch.yourbank.Views.AccountType;
-import dev.sch.yourbank.Views.ViewFactory;
 import javafx.animation.PauseTransition;
 import javafx.collections.FXCollections;
 import javafx.fxml.Initializable;
@@ -18,13 +18,14 @@ import java.util.ResourceBundle;
 public class LoginController implements Initializable {
     public ChoiceBox<AccountType> accountChoiceBox;
     public TextField payeeAddressField;
-    public PasswordField passwordField;
+    public DelayedPasswordFieldWithEye passwordField;
     public Button submitButton;
     public Text errorMessage;
     public Label payeeAddressLabel;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+        passwordField.setRevealDelay(1.2);
         accountChoiceBox.setItems(FXCollections.observableArrayList(AccountType.CLIENT, AccountType.ADMIN));
         accountChoiceBox.setValue(Model.getInstance().getAccountType());
         accountChoiceBox.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
@@ -46,7 +47,7 @@ public class LoginController implements Initializable {
 
         if (selectedType == AccountType.CLIENT) {
             Model.getInstance()
-                    .loginClient(payeeAddressField.getText(), passwordField.getText());
+                    .loginClient(payeeAddressField.getText(), passwordField.getPassword());
 
             if (Model.getInstance().isClientLoggedIn()){
                 Model.getInstance()
@@ -64,7 +65,7 @@ public class LoginController implements Initializable {
             }
         } else {
             Model.getInstance()
-                    .loginAdmin(payeeAddressField.getText(), passwordField.getText());
+                    .loginAdmin(payeeAddressField.getText(), passwordField.getPassword());
             if (Model.getInstance().isAdminLoggedIn()){
                 Model.getInstance().getViewFactory().switchScene(AdminController.class);
             }else {
