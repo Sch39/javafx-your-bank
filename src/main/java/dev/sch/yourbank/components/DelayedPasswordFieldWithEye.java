@@ -29,7 +29,10 @@ public class DelayedPasswordFieldWithEye extends HBox {
         eyeIcon.maxWidth(16);
         eyeButton.setGraphic(eyeIcon);
         eyeButton.setFocusTraversable(false);
-        eyeButton.setOnAction(e -> toggleShowAll());
+        eyeButton.setOnAction(e -> {
+            typingField.requestFocus();
+            toggleShowAll();
+        });
 
         typingField.setPromptText("Enter password...");
         HBox.setHgrow(typingField, Priority.ALWAYS);
