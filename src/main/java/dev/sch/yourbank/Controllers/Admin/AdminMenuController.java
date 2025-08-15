@@ -31,7 +31,7 @@ public class AdminMenuController implements Initializable {
 
         menuButtons.forEach(button -> button.setMaxWidth(Double.MAX_VALUE));
         setupMenuEvents();
-        Platform.runLater(()->selectMenu(createClientItem, ViewFactory.AdminMenuItem.CREATE_CLIENT));
+//        Platform.runLater(()->selectMenu(createClientItem, ViewFactory.AdminMenuItem.CREATE_CLIENT));
     }
 
     private void setupMenuEvents() {
@@ -45,13 +45,34 @@ public class AdminMenuController implements Initializable {
     }
 
     private void selectMenu(Button selectedButton, ViewFactory.AdminMenuItem menuItem) {
-        menuButtons.forEach(button -> button.getStyleClass().remove("selected"));
+        menuButtons.forEach(b -> {
+            if(b!=selectedButton) {
+                b.getStyleClass().remove("selected");
+            }
+        });
 
         if (!selectedButton.getStyleClass().contains("selected")) {
-            selectedButton.getStyleClass().add("selected");
+            Platform.runLater(() -> {
+                selectedButton.getStyleClass().add("selected");
+
+            });
         }
         Model.getInstance().getViewFactory().setSelectedAdminMenu(menuItem);
         System.out.println("Navigating to: "+menuItem);
+    }
+
+    public void highlightAndSelectMenu(ViewFactory.AdminMenuItem menuItem) {
+        Button targetButton = switch (menuItem){
+            case CREATE_CLIENT ->  createClientItem;
+            case DEPOSIT ->   depositItem;
+            case LOGOUT ->  logoutItem;
+            case LIST_CLIENTS ->  clientsItem;
+            default -> null;
+        };
+
+        if (targetButton != null) {
+            selectMenu(targetButton, menuItem);
+        }
     }
 
     private void onLogout(){

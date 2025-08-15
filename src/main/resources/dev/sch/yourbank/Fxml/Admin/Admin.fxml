@@ -9,7 +9,7 @@
             prefHeight="600.0" prefWidth="1120.0" maxHeight="600.0"
             maxWidth="1120.0">
     <left>
-        <fx:include source="AdminMenu.fxml" />
+        <fx:include fx:id="adminMenu" source="AdminMenu.fxml" />
     </left>
 
     <center>

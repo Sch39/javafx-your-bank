@@ -13,6 +13,8 @@ public class AdminController implements Initializable {
     private BorderPane adminParent;
     @FXML
     private ScrollPane adminCenterContainer;
+    @FXML
+    private AdminMenuController adminMenuController;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -22,7 +24,14 @@ public class AdminController implements Initializable {
                 .addListener((observable, oldValue, newValue) -> {
                     if (newValue != null) {
                         adminCenterContainer.setContent(newValue);
+                        newValue.requestFocus();
+                    }else {
+                        System.out.println("admin center not selected");
                     }
                 });
+    }
+
+    public AdminMenuController getAdminMenuController() {
+        return adminMenuController;
     }
 }

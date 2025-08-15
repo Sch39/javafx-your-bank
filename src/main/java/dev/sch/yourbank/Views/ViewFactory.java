@@ -150,13 +150,19 @@ public class ViewFactory {
         primaryStage.centerOnScreen();
 //        primaryStage.show();
         if (clazz == ClientController.class) {
-            System.out.println("clazz == ClientController.class");
             Platform.runLater(() -> {
                 ClientController controller = getController(ClientController.class);
-                System.out.println("Platform.runLater(()");
                 if (controller != null) {
-                    System.out.println("controller != null");
-                    controller.getClientMenuController().highlightAndSelectMenu(ClientMenuItem.DASHBOARD);
+                    controller.getClientMenuController()
+                            .highlightAndSelectMenu(ClientMenuItem.DASHBOARD);
+                }
+            });
+        }else if (clazz == AdminController.class) {
+            Platform.runLater(() -> {
+                AdminController controller = getController(AdminController.class);
+                if (controller != null) {
+                    controller.getAdminMenuController()
+                            .highlightAndSelectMenu(AdminMenuItem.CREATE_CLIENT);
                 }
             });
         }
