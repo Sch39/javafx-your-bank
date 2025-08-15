@@ -13,6 +13,14 @@
     -fx-background-color: #0b6bb0;
 }
 
+.menu-item.selected .label {
+    -fx-text-fill: white;
+}
+
+/* Ikon ikut putih juga */
+.menu-item.selected .ikonli-font-icon {
+    -fx-icon-color: white;
+}
 .menu-item.selected:hover:not(.selected) {
     -fx-background-color: #d0ebff;
 }

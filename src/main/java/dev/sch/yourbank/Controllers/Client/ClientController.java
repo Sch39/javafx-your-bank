@@ -1,6 +1,7 @@
 package dev.sch.yourbank.Controllers.Client;
 
 import dev.sch.yourbank.Models.Model;
+import dev.sch.yourbank.Views.ViewFactory;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
@@ -16,6 +17,8 @@ public class ClientController implements Initializable {
     private BorderPane clientParent;
     @FXML
     private ScrollPane clientCenterContainer;
+    @FXML
+    private ClientMenuController clientMenuController;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -25,10 +28,13 @@ public class ClientController implements Initializable {
                 .addListener((observable, oldValue, newValue) -> {
                     if (newValue != null) {
                         clientCenterContainer.setContent(newValue);
-
+                        newValue.requestFocus();
                     }else {
                         System.out.println("client center not selected");
                     }
                 });
+    }
+    public ClientMenuController getClientMenuController() {
+        return clientMenuController;
     }
 }

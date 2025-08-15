@@ -4,6 +4,7 @@ import dev.sch.yourbank.Controllers.Admin.AdminController;
 import dev.sch.yourbank.Controllers.Client.ClientController;
 import dev.sch.yourbank.Models.Model;
 import dev.sch.yourbank.Views.AccountType;
+import dev.sch.yourbank.Views.ViewFactory;
 import javafx.animation.PauseTransition;
 import javafx.collections.FXCollections;
 import javafx.fxml.Initializable;
@@ -48,7 +49,9 @@ public class LoginController implements Initializable {
                     .loginClient(payeeAddressField.getText(), passwordField.getText());
 
             if (Model.getInstance().isClientLoggedIn()){
-                Model.getInstance().getViewFactory().switchScene(ClientController.class);
+                Model.getInstance()
+                        .getViewFactory()
+                        .switchScene(ClientController.class);
             }else {
                 errorMessage.setText("PayeeAddress and password are incorrect!");
                 errorMessage.setVisible(true);

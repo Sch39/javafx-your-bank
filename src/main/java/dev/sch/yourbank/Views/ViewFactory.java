@@ -2,9 +2,11 @@ package dev.sch.yourbank.Views;
 
 import dev.sch.yourbank.Controllers.Admin.AdminController;
 import dev.sch.yourbank.Controllers.Client.ClientController;
+import dev.sch.yourbank.Controllers.Client.ClientMenuController;
 import dev.sch.yourbank.Controllers.LoginController;
 import dev.sch.yourbank.Controllers.SplashController;
 import dev.sch.yourbank.Utils.AppExecutors;
+import javafx.application.Platform;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.fxml.FXMLLoader;
@@ -21,6 +23,7 @@ import java.util.concurrent.Future;
 public class ViewFactory {
 
     private final Map<Class<?>, Scene> preloadScenes = new HashMap<>();
+    private final Map<Class<?>, Object> sceneControllers = new HashMap<>();
     private final Map<Class<?>, String> sceneTitles = new HashMap<>();
     private final Map<String, AnchorPane> cachedSubviews = new HashMap<>();
     private final ObjectProperty<AnchorPane> selectedClientMenu = new SimpleObjectProperty<>();
@@ -45,12 +48,11 @@ public class ViewFactory {
 
             Map<Class<?>, String> scenesToPreload = Map.of(
                     LoginController.class, "/dev/sch/yourbank/Fxml/Login.fxml",
-                    ClientController.class, "/dev/sch/yourbank/Fxml/Client/Client.fxml",
-                    AdminController.class, "/dev/sch/yourbank/Fxml/Admin/Admin.fxml"
+                    ClientController.class, "/dev/sch/yourbank/Fxml/Client/Client.fxml"
             );
             sceneTitles.put(LoginController.class, "Login");
             sceneTitles.put(ClientController.class, "Client Windows");
-            sceneTitles.put(AdminController.class, "Admin Windows");
+//            sceneTitles.put(AdminController.class, "Admin Windows");
 
             splashController.setTotalTasks(scenesToPreload.size());
 
@@ -80,9 +82,11 @@ public class ViewFactory {
     private void preloadScene(Class<?> clazz, String fxmlPath) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
-            loader.setController(clazz.getDeclaredConstructor().newInstance());
+            Object instance = clazz.getDeclaredConstructor().newInstance();
+            loader.setController(instance);
             Scene scene = new Scene(loader.load());
             synchronized (preloadScenes) {
+                sceneControllers.put(clazz, loader.getController());
                 preloadScenes.put(clazz, scene);
             }
         } catch (Exception e) {
@@ -135,14 +139,36 @@ public class ViewFactory {
     public enum AdminMenuItem { CREATE_CLIENT, LIST_CLIENTS, DEPOSIT, LOGOUT }
 
     public void switchScene(Class<?> clazz) {
-        String sceneTitle = sceneTitles.get(clazz);
-        if (sceneTitle != null) {
-            primaryStage.setTitle(sceneTitle);
-        }else {
-            primaryStage.setTitle("Untitled");
+        Scene scene = preloadScenes.get(clazz);
+        if (scene == null) {
+            throw new IllegalArgumentException("Scene not yet preloaded: " + clazz.getName());
         }
-        primaryStage.setScene(preloadScenes.get(clazz));
+
+        primaryStage.setScene(scene);
+        primaryStage.setTitle(sceneTitles.getOrDefault(clazz, "YourBank"));
         primaryStage.centerOnScreen();
+//        primaryStage.show();
+        if (clazz == ClientController.class) {
+            System.out.println("clazz == ClientController.class");
+            Platform.runLater(() -> {
+                ClientController controller = getController(ClientController.class);
+                System.out.println("Platform.runLater(()");
+                if (controller != null) {
+                    System.out.println("controller != null");
+                    controller.getClientMenuController().highlightAndSelectMenu(ClientMenuItem.DASHBOARD);
+                }
+            });
+        }
+    }
+
+    public <T> T getController(Class<T> clazz) {
+        Object controller = sceneControllers.get(clazz);
+        if (controller != null) {
+            System.out.println("controller != null");
+           return clazz.cast(controller);
+        }
+        System.out.println("scene == null");
+        return null;
     }
 
     private void waitForPreloadDone(List<Future<Void>> futures) {

@@ -36,7 +36,7 @@ public class ClientMenuController implements Initializable {
 
         setupMenuEvents();
 
-        Platform.runLater(() -> selectMenu(dashboardItem, ViewFactory.ClientMenuItem.DASHBOARD));
+//        Platform.runLater(() -> selectMenu(dashboardItem, ViewFactory.ClientMenuItem.DASHBOARD)); //set selected item saat login
     }
 
     private void setupMenuEvents() {
@@ -55,19 +55,41 @@ public class ClientMenuController implements Initializable {
         logoutItem.setOnAction(evt ->
         {
             selectMenu(logoutItem, ViewFactory.ClientMenuItem.LOGOUT);
+//            menuButtons.forEach(b -> b.getStyleClass().remove("selected"));
             onLogout();
         });
     }
 
     private void selectMenu(Button selectedButton, ViewFactory.ClientMenuItem menuItem) {
-        menuButtons.forEach(b -> b.getStyleClass().remove("selected"));
+        menuButtons.forEach(b -> {
+            if(b!=selectedButton) {
+                b.getStyleClass().remove("selected");
+            }
+        });
 
         if (!selectedButton.getStyleClass().contains("selected")) {
+            Platform.runLater(() -> {
             selectedButton.getStyleClass().add("selected");
+
+            });
         }
 
         Model.getInstance().getViewFactory().setSelectedClientMenu(menuItem);
         System.out.println("Navigating to: " + menuItem);
+    }
+
+    public void highlightAndSelectMenu(ViewFactory.ClientMenuItem menuItem) {
+        Button targetButton = switch (menuItem){
+            case DASHBOARD -> dashboardItem;
+            case TRANSACTIONS -> transactionItem;
+            case ACCOUNTS -> accountItem;
+            case PROFILE -> profileItem;
+            case LOGOUT -> logoutItem;
+            default -> null;
+        };
+        if (targetButton != null) {
+            selectMenu(targetButton, menuItem);
+        }
     }
 
     private void onLogout() {
