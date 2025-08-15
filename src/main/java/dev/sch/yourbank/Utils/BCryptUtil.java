@@ -10,6 +10,12 @@ public class BCryptUtil {
     }
 
     public static boolean checkPassword(String password, String hashedPassword) {
-        return BCrypt.checkpw(password, hashedPassword);
+        boolean result = false;
+        try {
+            result = BCrypt.checkpw(password, hashedPassword);
+        }catch (Exception e){
+            e.printStackTrace();
+        }
+        return result;
     }
 }

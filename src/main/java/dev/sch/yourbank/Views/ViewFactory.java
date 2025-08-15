@@ -48,11 +48,12 @@ public class ViewFactory {
 
             Map<Class<?>, String> scenesToPreload = Map.of(
                     LoginController.class, "/dev/sch/yourbank/Fxml/Login.fxml",
-                    ClientController.class, "/dev/sch/yourbank/Fxml/Client/Client.fxml"
+                    ClientController.class, "/dev/sch/yourbank/Fxml/Client/Client.fxml",
+                    AdminController.class, "/dev/sch/yourbank/Fxml/Admin/Admin.fxml"
             );
             sceneTitles.put(LoginController.class, "Login");
             sceneTitles.put(ClientController.class, "Client Windows");
-//            sceneTitles.put(AdminController.class, "Admin Windows");
+            sceneTitles.put(AdminController.class, "Admin Windows");
 
             splashController.setTotalTasks(scenesToPreload.size());
 

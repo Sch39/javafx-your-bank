@@ -24,22 +24,21 @@ public class DatabaseManager {
     /*
     Admin
      */
-    public static Admin getAdmin(String usename, String password) {
+    public static Admin getAdmin(String username) {
         Admin admin = null;
-        String query = "SELECT * FROM Admins WHERE Username = ? AND Password = ?";
+        String query = "SELECT * FROM Admins WHERE Username = ?";
 
         try(PreparedStatement preparedStatement = getConnection().prepareStatement(query)) {
-            preparedStatement.setString(1, usename);
-            preparedStatement.setString(2, password);
+            preparedStatement.setString(1, username);
 
             try (ResultSet resultSet = preparedStatement.executeQuery()) {
                 if (resultSet.next()) {
                     admin = new Admin();
-                    System.out.println("id: " + resultSet.getInt("ID"));
                     admin.idProperty().set(resultSet.getLong("ID"));
                     admin.fNameProperty().set(resultSet.getString("FirstName"));
                     admin.lNameProperty().set(resultSet.getString("LastName"));
                     admin.usernameProperty().set(resultSet.getString("Username"));
+                    admin.passwordProperty().set(resultSet.getString("Password"));
                 }
             }
         }catch (SQLException e){

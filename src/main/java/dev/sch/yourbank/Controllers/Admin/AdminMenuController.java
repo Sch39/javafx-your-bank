@@ -1,5 +1,6 @@
 package dev.sch.yourbank.Controllers.Admin;
 
+import dev.sch.yourbank.Controllers.LoginController;
 import dev.sch.yourbank.Models.Model;
 import dev.sch.yourbank.Views.ViewFactory;
 import javafx.application.Platform;
@@ -56,8 +57,8 @@ public class AdminMenuController implements Initializable {
     private void onLogout(){
         Model.getInstance()
                 .clearAdminLoginSession();
-//        Model.getInstance()
-//                .getViewFactory()
-//                .showLoginWindow();
+        Model.getInstance()
+                .getViewFactory()
+                .switchScene(LoginController.class);
     }
 }

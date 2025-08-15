@@ -80,8 +80,9 @@ public class Model {
     }
 
     public void loginAdmin(String username, String password) {
-        admin = DatabaseManager.getAdmin(username, password);
-        if (admin != null) {
+        admin = DatabaseManager.getAdmin(username);
+        if (admin != null
+        && BCryptUtil.checkPassword(password, admin.passwordProperty().get())) {
             isAdminLoggedIn = true;
         }
     }
