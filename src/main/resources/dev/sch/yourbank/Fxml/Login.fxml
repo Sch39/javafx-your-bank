@@ -26,13 +26,13 @@
 
                 <!-- Form Section -->
                 <VBox alignment="CENTER_LEFT" spacing="12" styleClass="login-card">
-                    <Label text="Choose Your Account Type" />
+                    <Label onMouseClicked="#requestFocusAccountType" text="Choose Your Account Type" />
                     <ChoiceBox fx:id="accountChoiceBox" prefWidth="120" />
 
-                    <Label fx:id="payeeAddressLabel" text="Payee Address" />
+                    <Label fx:id="payeeAddressLabel" onMouseClicked="#requestFocusPayeeAddress" text="Payee Address" />
                     <TextField fx:id="payeeAddressField" prefWidth="280" promptText="Enter your payee address" />
 
-                    <Label text="Password" />
+                    <Label onMouseClicked="#requestFocusPasswordField" text="Password" />
                     <DelayedPasswordFieldWithEye styleClass="password-field"  prefWidth="280" fx:id="passwordField" />
 
                     <Button fx:id="submitButton" prefWidth="280" text="Submit" />

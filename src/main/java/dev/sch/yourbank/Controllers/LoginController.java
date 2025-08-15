@@ -9,6 +9,7 @@ import javafx.animation.PauseTransition;
 import javafx.collections.FXCollections;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.text.Text;
 import javafx.util.Duration;
 
@@ -89,5 +90,15 @@ public class LoginController implements Initializable {
             payeeAddressLabel.setText("Username");
             payeeAddressField.setPromptText("Enter your username");
         }
+    }
+
+    public void requestFocusPayeeAddress(MouseEvent mouseEvent) {
+        payeeAddressField.requestFocus();
+    }
+    public void requestFocusPasswordField(MouseEvent mouseEvent) {
+        passwordField.getChildren().getFirst().requestFocus();
+    }
+    public void requestFocusAccountType(MouseEvent mouseEvent) {
+        accountChoiceBox.show();
     }
 }
