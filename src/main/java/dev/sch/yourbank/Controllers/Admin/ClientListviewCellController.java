@@ -13,9 +13,9 @@ public class ClientListviewCellController implements Initializable {
     public Label lNameLbl;
     public Label pAddressLbl;
     public Label chAccLbl;
+    public Label svAccLbl;
     public Label dateLbl;
     public Button deleteBtn;
-    public Label svAccLbl;
 
     private final Client client;
 
@@ -25,6 +25,11 @@ public class ClientListviewCellController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-
+        fNameLbl.textProperty().bind(client.fNameProperty());
+        lNameLbl.textProperty().bind(client.lNameProperty());
+        pAddressLbl.textProperty().bind(client.payeeAddressProperty());
+        chAccLbl.textProperty().bind(client.checkingAccountProperty().get().balanceProperty().asString());
+        svAccLbl.textProperty().bind(client.savingAccountProperty().get().balanceProperty().asString());
+        dateLbl.textProperty().bind(client.dateCreatedProperty().asString());
     }
 }

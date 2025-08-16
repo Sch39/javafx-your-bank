@@ -1,13 +1,11 @@
 package dev.sch.yourbank.Models;
 
-import javafx.beans.property.ObjectProperty;
-import javafx.beans.property.SimpleObjectProperty;
-import javafx.beans.property.SimpleStringProperty;
-import javafx.beans.property.StringProperty;
+import javafx.beans.property.*;
 
 import java.time.LocalDate;
 
 public class Client {
+    private final ObjectProperty<Integer> id;
     private final StringProperty fName;
     private final StringProperty lName;
     private final StringProperty payeeAddress;
@@ -17,10 +15,11 @@ public class Client {
     private final ObjectProperty<LocalDate> dateCreated;
 
     public Client() {
-        this(null, null, null, null, null, null, null);
+        this(null, null, null, null, null, null, null, null);
     }
 
-    public Client(String fName, String lName, String payeeAddress, String password, Account checkingAccount, Account savingAccount,  LocalDate dateCreated) {
+    public Client(Integer id, String fName, String lName, String payeeAddress, String password, Account checkingAccount, Account savingAccount,  LocalDate dateCreated) {
+        this.id = new SimpleObjectProperty<>(this, "id", id);
         this.fName = new SimpleStringProperty(this, "fName", fName);
         this.lName = new SimpleStringProperty(this, "lName", lName);
         this.payeeAddress = new SimpleStringProperty(this, "payeeAddress", payeeAddress);
@@ -49,5 +48,8 @@ public class Client {
     }
     public ObjectProperty<LocalDate> dateCreatedProperty() {
         return dateCreated;
+    }
+    public ObjectProperty<Integer> idProperty() {
+        return id;
     }
 }

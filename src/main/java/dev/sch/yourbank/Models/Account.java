@@ -1,19 +1,20 @@
 package dev.sch.yourbank.Models;
 
-import javafx.beans.property.DoubleProperty;
-import javafx.beans.property.SimpleDoubleProperty;
-import javafx.beans.property.SimpleStringProperty;
-import javafx.beans.property.StringProperty;
+import javafx.beans.property.*;
+
+import java.math.BigDecimal;
 
 public abstract class Account {
+    private final IntegerProperty id;
     private final StringProperty owner;
     private final StringProperty accountNumber;
-    private final DoubleProperty balance;
+    private final ObjectProperty<BigDecimal> balance;
 
-    public Account(String owner, String accountNumber, double balance) {
+    public Account(Integer id, String owner, String accountNumber, BigDecimal balance) {
+        this.id = new SimpleIntegerProperty(this, "id", id);
         this.owner = new SimpleStringProperty(this, "owner", owner);
         this.accountNumber = new SimpleStringProperty(this, "accountNumber", accountNumber);
-        this.balance = new SimpleDoubleProperty(this, "balance", balance);
+        this.balance = new SimpleObjectProperty<>(this, "balance", balance);
     }
 
     public StringProperty ownerProperty() {
@@ -22,7 +23,10 @@ public abstract class Account {
     public StringProperty accountNumberProperty() {
         return accountNumber;
     }
-    public DoubleProperty balanceProperty() {
+    public ObjectProperty<BigDecimal> balanceProperty() {
         return balance;
+    }
+    public IntegerProperty idProperty() {
+        return id;
     }
 }

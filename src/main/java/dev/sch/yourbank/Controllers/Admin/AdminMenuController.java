@@ -37,7 +37,11 @@ public class AdminMenuController implements Initializable {
 
     private void setupMenuEvents() {
         createClientItem.setOnAction(event -> selectMenu(createClientItem, ViewFactory.AdminMenuItem.CREATE_CLIENT));
-        clientsItem.setOnAction(event -> selectMenu(clientsItem, ViewFactory.AdminMenuItem.LIST_CLIENTS));
+        clientsItem.setOnAction(event -> {
+            Model.getInstance()
+                            .refreshClients();
+            selectMenu(clientsItem, ViewFactory.AdminMenuItem.LIST_CLIENTS);
+        });
         depositItem.setOnAction(event -> selectMenu(depositItem, ViewFactory.AdminMenuItem.DEPOSIT));
         logoutItem.setOnAction(event -> {
             selectMenu(logoutItem, ViewFactory.AdminMenuItem.LOGOUT);

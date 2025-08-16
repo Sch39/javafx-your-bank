@@ -8,27 +8,31 @@
 <?import javafx.scene.layout.Pane?>
 <?import org.kordamp.ikonli.javafx.FontIcon?>
 
-<AnchorPane prefHeight="60.0" prefWidth="870.0" stylesheets="@../../Styles/admin-client-listview-cell.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="dev.sch.yourbank.Controllers.Admin.ClientListviewCellController">
+<AnchorPane prefHeight="60.0" prefWidth="870.0" stylesheets="@../../Styles/admin-client-listview-cell.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" >
 
-    <HBox alignment="CENTER_LEFT" prefHeight="60.0" prefWidth="870.0" spacing="12" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+    <HBox alignment="CENTER_LEFT" spacing="20" styleClass="client-row"
+          AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
 
-        <FontIcon iconLiteral="fas-user" iconSize="20" styleClass="user-icon" />
+        <FontIcon iconLiteral="fas-user" iconSize="18" styleClass="user-icon"/>
 
-        <Label fx:id="fNameLbl" styleClass="name-label" text="Benjamin" />
-        <Label fx:id="lNameLbl" styleClass="name-label" text="Baker" />
+        <Label fx:id="fNameLbl" styleClass="name-label" prefWidth="100"/>
+        <Label fx:id="lNameLbl" styleClass="name-label" prefWidth="100"/>
+        <Label fx:id="pAddressLbl" styleClass="address-label" prefWidth="150"/>
 
-        <Label fx:id="pAddressLbl" styleClass="address-label" text="\@bBaker1" />
+        <Pane HBox.hgrow="ALWAYS"/>
 
-        <Pane HBox.hgrow="ALWAYS" />
+        <Label fx:id="chAccLbl" styleClass="account-label" prefWidth="120"/>
+        <Label fx:id="svAccLbl" styleClass="account-label" prefWidth="120"/>
+        <Label fx:id="dateLbl" styleClass="date-label" prefWidth="120"/>
 
-        <Label fx:id="chAccLbl" styleClass="account-label" text="25469921" />
-        <Label fx:id="svAccLbl" styleClass="account-label" text="23330213" />
-
-        <Label fx:id="dateLbl" styleClass="date-label" text="2022-07-08" />
-
-        <Button fx:id="deleteBtn" mnemonicParsing="false" styleClass="delete-button" text="Delete" />
+        <Button fx:id="deleteBtn" styleClass="delete-button" >
+            <graphic>
+                <FontIcon iconLiteral="fas-trash-alt" iconSize="16" />
+            </graphic>
+        </Button>
     </HBox>
-   <padding>
-      <Insets left="10.0" right="10.0" />
-   </padding>
+    <padding>
+        <Insets top="8" bottom="8" left="12" right="12"/>
+    </padding>
+
 </AnchorPane>

@@ -4,11 +4,17 @@ import dev.sch.yourbank.Utils.BCryptUtil;
 import dev.sch.yourbank.Utils.DatabaseManager;
 import dev.sch.yourbank.Views.AccountType;
 import dev.sch.yourbank.Views.ViewFactory;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+
+import java.util.List;
 
 public class Model {
     private final ViewFactory viewFactory;
     private static Model instance;
     private AccountType accountType = AccountType.CLIENT;
+
+    private final ObservableList<Client> clientsObs = FXCollections.observableArrayList();
 
 //    Admin property
     private Admin admin;
@@ -60,6 +66,8 @@ public class Model {
         client = DatabaseManager.getClient(username);
         if (client != null
         && BCryptUtil.checkPassword(password, client.passwordProperty().get())) {
+            client.savingAccountProperty().set(DatabaseManager.getSavingAccountByOwner(client.payeeAddressProperty().get()));
+            client.checkingAccountProperty().set(DatabaseManager.getCheckingAccountByOwner(client.payeeAddressProperty().get()));
             isClientLoggedIn = true;
         }
     }
@@ -93,4 +101,18 @@ public class Model {
     /*
     Utilities
      */
+
+    public ObservableList<Client> getClients() {
+        return clientsObs;
+    }
+    public void refreshClients() {
+        clientsObs.clear();
+        List<Client> clients = DatabaseManager.getClients();
+        for (Client client : clients) {
+            client.checkingAccountProperty().set(DatabaseManager.getCheckingAccountByOwner(client.payeeAddressProperty().get()));
+            client.savingAccountProperty().set(DatabaseManager.getSavingAccountByOwner(client.payeeAddressProperty().get()));
+
+            clientsObs.add(client);
+        }
+    }
 }

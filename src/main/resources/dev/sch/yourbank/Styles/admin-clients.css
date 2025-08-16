@@ -1,0 +1,60 @@
+/* Header row */
+.header-row {
+    -fx-background-color: #f5f7fa;
+    -fx-border-color: #dce0e5;
+    -fx-border-width: 0 0 1 0;
+    -fx-font-weight: bold;
+}
+
+.header-label {
+    -fx-text-fill: #555;
+    -fx-font-size: 13px;
+}
+
+/* Cell row */
+.client-row {
+    -fx-background-color: white;
+    -fx-border-color: #eee;
+    -fx-border-width: 0 0 1 0;
+}
+
+.client-row:hover {
+    -fx-background-color: #f0f6ff;
+}
+
+.name-label {
+    -fx-font-weight: 600;
+    -fx-text-fill: #333;
+}
+
+.address-label {
+    -fx-text-fill: #777;
+}
+
+.account-label {
+    -fx-font-family: monospace;
+    -fx-text-fill: #444;
+}
+
+.date-label {
+    -fx-text-fill: #666;
+}
+
+/* Button */
+.delete-button {
+    -fx-background-color: #ff4d4d;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-background-radius: 6;
+    -fx-padding: 4 10;
+    -fx-cursor: hand;
+}
+
+.delete-button:hover {
+    -fx-background-color: #e60000;
+}
+
+/* Icon */
+.user-icon {
+    -fx-fill: #007bff;
+}

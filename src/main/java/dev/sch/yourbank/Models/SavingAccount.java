@@ -3,11 +3,13 @@ package dev.sch.yourbank.Models;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 
+import java.math.BigDecimal;
+
 public class SavingAccount extends Account {
     private final IntegerProperty withdrawLimit;
 
-    public SavingAccount(String owner, String accountNumber, double balance, int withdrawLimit) {
-        super(owner, accountNumber, balance);
+    public SavingAccount(Integer id, String owner, String accountNumber, BigDecimal balance, int withdrawLimit) {
+        super(id, owner, accountNumber, balance);
         this.withdrawLimit = new SimpleIntegerProperty(this,  "withdrawLimit", withdrawLimit);
     }
 

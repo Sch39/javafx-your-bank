@@ -1,10 +1,14 @@
 package dev.sch.yourbank.Utils;
 
 import dev.sch.yourbank.Models.Admin;
+import dev.sch.yourbank.Models.CheckingAccount;
 import dev.sch.yourbank.Models.Client;
+import dev.sch.yourbank.Models.SavingAccount;
 
 import java.sql.*;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 public class DatabaseManager {
     private static Connection connection;
@@ -64,6 +68,7 @@ public class DatabaseManager {
             try(ResultSet resultSet = preparedStatement.executeQuery()) {
                 if (resultSet.next()) {
                     client = new Client();
+                    client.idProperty().set(resultSet.getInt("ID"));
                     client.fNameProperty().set(resultSet.getString("FirstName"));
                     client.lNameProperty().set(resultSet.getString("LastName"));
                     client.payeeAddressProperty().set(resultSet.getString("PayeeAddress"));
@@ -134,6 +139,31 @@ public class DatabaseManager {
             }
         }
     }
+
+    public static List<Client> getClients() {
+        List<Client> clients = new ArrayList<>();
+        String query = """
+                    SELECT * from Clients;
+        """;
+        try(PreparedStatement ps = getConnection().prepareStatement(query)){
+            try (ResultSet resultSet = ps.executeQuery()) {
+                while (resultSet.next()) {
+                    Client client = new Client();
+                    client.idProperty().set(resultSet.getInt("ID"));
+                    client.fNameProperty().set(resultSet.getString("FirstName"));
+                    client.lNameProperty().set(resultSet.getString("LastName"));
+                    client.payeeAddressProperty().set(resultSet.getString("PayeeAddress"));
+                    client.passwordProperty().set(resultSet.getString("Password"));
+                    client.dateCreatedProperty().set(LocalDate.parse(resultSet.getString("Date")));
+
+                    clients.add(client);
+                }
+            }
+        }catch (SQLException e){
+            e.printStackTrace();
+        }
+        return clients;
+    }
     /*
     Utils
      */
@@ -163,5 +193,51 @@ public class DatabaseManager {
         } catch (SQLException e) {
             e.printStackTrace();
         }
+    }
+
+    public static CheckingAccount getCheckingAccountByOwner(String owner) {
+        String query = """
+                    SELECT * from CheckingAccounts WHERE Owner = ?;
+        """;
+        try(PreparedStatement ps = getConnection().prepareStatement(query)){
+            ps.setString(1, owner);
+            try(ResultSet rs = ps.executeQuery()){
+                if (rs.next()) {
+                    return new CheckingAccount(
+                            rs.getInt("ID"),
+                            rs.getString("Owner"),
+                            rs.getString("AccountNumber"),
+                            rs.getBigDecimal("Balance"),
+                            rs.getInt("TransactionLimit")
+                    );
+                }
+            }
+        }catch (SQLException e){
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    public static SavingAccount getSavingAccountByOwner(String owner) {
+        String query = """
+                    SELECT * from SavingsAccounts WHERE Owner = ?;
+        """;
+        try(PreparedStatement ps = getConnection().prepareStatement(query)){
+            ps.setString(1, owner);
+            try(ResultSet rs = ps.executeQuery()){
+                if (rs.next()) {
+                    return new SavingAccount(
+                            rs.getInt("ID"),
+                            rs.getString("Owner"),
+                            rs.getString("AccountNumber"),
+                            rs.getBigDecimal("Balance"),
+                            rs.getInt("WithdrawalLimit")
+                    );
+                }
+            }
+        }catch (SQLException e){
+            e.printStackTrace();
+        }
+        return null;
     }
 }
