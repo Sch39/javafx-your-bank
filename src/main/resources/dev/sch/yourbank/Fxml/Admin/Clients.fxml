@@ -10,37 +10,32 @@
 <?import javafx.scene.text.Text?>
 
 <?import org.kordamp.ikonli.javafx.FontIcon?>
+<?import javafx.scene.control.ScrollPane?>
 <AnchorPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="dev.sch.yourbank.Controllers.Admin.ClientsController"
             prefHeight="600.0" prefWidth="900.0" stylesheets="@../../Styles/admin-clients.css">
 
-    <VBox layoutX="14.0" layoutY="50.0" prefHeight="523.0" prefWidth="876.0" spacing="0"
-          AnchorPane.bottomAnchor="14.0" AnchorPane.leftAnchor="14.0" AnchorPane.rightAnchor="14.0" AnchorPane.topAnchor="50.0">
-
-        <HBox alignment="CENTER_LEFT" spacing="20" styleClass="header-row">
-            <padding>
-                <Insets top="8" bottom="8" left="12" right="12" />
-            </padding>
-
-            <FontIcon iconLiteral="fas-user" iconSize="16" styleClass="header-icon"/>
-            <Label styleClass="header-label" text="First Name" prefWidth="100"/>
-            <Label styleClass="header-label" text="Last Name" prefWidth="100"/>
-            <Label styleClass="header-label" text="Payee Address" prefWidth="150"/>
-
-            <Pane HBox.hgrow="ALWAYS"/>
-
-            <Label styleClass="header-label" text="Checking Acc(Rp)." prefWidth="120"/>
-            <Label styleClass="header-label" text="Savings Acc(Rp)." prefWidth="120"/>
-            <Label styleClass="header-label" text="Date" prefWidth="120"/>
-            <Label text="" prefWidth="60"/>
-        </HBox>
-
-
-        <ListView fx:id="clientsListView" VBox.vgrow="ALWAYS" />
-
-    </VBox>
-
     <Text layoutX="14.0" layoutY="27.0" strokeType="OUTSIDE" text="Clients List" AnchorPane.leftAnchor="14.0" AnchorPane.topAnchor="14.0" />
+
+    <ScrollPane AnchorPane.topAnchor="40.0" AnchorPane.leftAnchor="14.0"
+                 AnchorPane.bottomAnchor="14.0" fitToHeight="true" fitToWidth="true" hbarPolicy="AS_NEEDED" vbarPolicy="NEVER">
+        <VBox spacing="0">
+            <!-- HEADER -->
+            <HBox alignment="CENTER_LEFT" spacing="20" styleClass="header-row">
+                <FontIcon iconLiteral="fas-user" iconSize="16" styleClass="header-icon"/>
+                <Label text="First Name" prefWidth="100"/>
+                <Label text="Last Name" prefWidth="100"/>
+                <Label text="Payee Address" prefWidth="150"/>
+                <Label text="Checking Acc." prefWidth="120"/>
+                <Label text="Savings Acc." prefWidth="120"/>
+                <Label text="Balance" prefWidth="150"/>
+                <Label text="Date" prefWidth="120"/>
+            </HBox>
+
+            <!-- LIST -->
+            <ListView fx:id="clientsListView" VBox.vgrow="ALWAYS"/>
+        </VBox>
+    </ScrollPane>
 
 </AnchorPane>
