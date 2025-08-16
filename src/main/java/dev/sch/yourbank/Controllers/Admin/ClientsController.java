@@ -16,10 +16,6 @@ public class ClientsController implements Initializable {
     public void initialize(URL url, ResourceBundle resourceBundle) {
         initData();
         clientsListView.setItems(Model.getInstance().getClients());
-        Model.getInstance().getClients().forEach(client -> {
-            System.out.println("saving client " + client.savingAccountProperty().get());
-            System.out.println("checking client " + client.checkingAccountProperty().get());
-        });
         clientsListView.setCellFactory(c->new ClientListviewCellFactory());
     }
 

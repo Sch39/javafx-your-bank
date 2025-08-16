@@ -30,8 +30,8 @@
 
             <Pane HBox.hgrow="ALWAYS"/>
 
-            <Label styleClass="header-label" text="Checking Acc." prefWidth="120"/>
-            <Label styleClass="header-label" text="Savings Acc." prefWidth="120"/>
+            <Label styleClass="header-label" text="Checking Acc(Rp)." prefWidth="120"/>
+            <Label styleClass="header-label" text="Savings Acc(Rp)." prefWidth="120"/>
             <Label styleClass="header-label" text="Date" prefWidth="120"/>
             <Label text="" prefWidth="60"/>
         </HBox>

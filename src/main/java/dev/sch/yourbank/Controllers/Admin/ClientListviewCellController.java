@@ -1,6 +1,7 @@
 package dev.sch.yourbank.Controllers.Admin;
 
 import dev.sch.yourbank.Models.Client;
+import dev.sch.yourbank.Utils.CurrencyFormatter;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -28,8 +29,8 @@ public class ClientListviewCellController implements Initializable {
         fNameLbl.textProperty().bind(client.fNameProperty());
         lNameLbl.textProperty().bind(client.lNameProperty());
         pAddressLbl.textProperty().bind(client.payeeAddressProperty());
-        chAccLbl.textProperty().bind(client.checkingAccountProperty().get().balanceProperty().asString());
-        svAccLbl.textProperty().bind(client.savingAccountProperty().get().balanceProperty().asString());
+        chAccLbl.textProperty().bind(CurrencyFormatter.asRupiah(client.checkingAccountProperty().get().balanceProperty()));
+        svAccLbl.textProperty().bind(CurrencyFormatter.asRupiah(client.checkingAccountProperty().get().balanceProperty()));
         dateLbl.textProperty().bind(client.dateCreatedProperty().asString());
     }
 }
