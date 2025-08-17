@@ -92,3 +92,22 @@
 .deposit-input:focused {
     -fx-border-color: #4a90e2;
 }
+
+.status-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #666666; /* abu default */
+    -fx-padding: 5 0 0 0;
+}
+
+.status-info {
+    -fx-text-fill: #2c7be5;
+}
+
+.status-success {
+    -fx-text-fill: #28a745;
+}
+
+.status-error {
+    -fx-text-fill: #dc3545;
+}

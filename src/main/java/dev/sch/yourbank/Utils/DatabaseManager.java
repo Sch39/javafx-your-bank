@@ -5,6 +5,7 @@ import dev.sch.yourbank.Models.CheckingAccount;
 import dev.sch.yourbank.Models.Client;
 import dev.sch.yourbank.Models.SavingAccount;
 
+import java.math.BigDecimal;
 import java.sql.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -51,6 +52,52 @@ public class DatabaseManager {
         return admin;
     }
 
+    public static List<Client> searchClientsByPayeeAddress(String payeeAddress) {
+        List<Client> clients = new ArrayList<>();
+        String query = "SELECT * FROM Clients WHERE PayeeAddress = ?";
+        try(PreparedStatement ps = getConnection().prepareStatement(query)){
+            ps.setString(1, payeeAddress);
+            try (ResultSet resultSet = ps.executeQuery()) {
+                while (resultSet.next()) {
+                    Client client = new Client();
+                    client.idProperty().set(resultSet.getInt("ID"));
+                    client.fNameProperty().set(resultSet.getString("FirstName"));
+                    client.lNameProperty().set(resultSet.getString("LastName"));
+                    client.payeeAddressProperty().set(resultSet.getString("PayeeAddress"));
+                    client.dateCreatedProperty().set(LocalDate.parse(resultSet.getString("Date")));
+                    clients.add(client);
+                }
+            }
+        }catch (SQLException e){
+            e.printStackTrace();
+        }
+        return clients;
+    }
+
+    public static int updateSavingBalance(String payeeAddress, BigDecimal amount) {
+        int affectedRows = 0;
+        String query = "UPDATE SavingsAccounts SET Balance = Balance + ? WHERE Owner = ?";
+        try(PreparedStatement ps = getConnection().prepareStatement(query)){
+            ps.setBigDecimal(1, amount);
+            ps.setString(2, payeeAddress);
+            affectedRows = ps.executeUpdate();
+        }catch (SQLException e){
+            e.printStackTrace();
+        }
+        return affectedRows;
+    }
+    public static int updateCheckingBalance(String payeeAddress, BigDecimal amount) {
+        int affectedRows = 0;
+        String query = "UPDATE CheckingAccounts SET Balance = Balance + ? WHERE Owner = ?";
+        try(PreparedStatement ps = getConnection().prepareStatement(query)){
+            ps.setBigDecimal(1, amount);
+            ps.setString(2, payeeAddress);
+            affectedRows = ps.executeUpdate();
+        }catch (SQLException e){
+            e.printStackTrace();
+        }
+        return affectedRows;
+    }
     /*
     Client
      */

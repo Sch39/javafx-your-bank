@@ -7,6 +7,7 @@ import dev.sch.yourbank.Views.ViewFactory;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 public class Model {
@@ -15,6 +16,7 @@ public class Model {
     private AccountType accountType = AccountType.CLIENT;
 
     private final ObservableList<Client> clientsObs = FXCollections.observableArrayList();
+    private final ObservableList<Client> clientsSearchedObs = FXCollections.observableArrayList();
 
 //    Admin property
     private Admin admin;
@@ -98,6 +100,19 @@ public class Model {
         admin = null;
         isAdminLoggedIn = false;
     }
+
+    public ObservableList<Client> getClientsSearchedObs(String payeeAddress) {
+        clientsSearchedObs.clear();
+        List<Client> clients = DatabaseManager.searchClientsByPayeeAddress(payeeAddress);
+        for (Client client : clients) {
+            client.savingAccountProperty().set(DatabaseManager.getSavingAccountByOwner(client.payeeAddressProperty().get()));
+            client.checkingAccountProperty().set(DatabaseManager.getCheckingAccountByOwner(client.payeeAddressProperty().get()));
+
+            clientsSearchedObs.add(client);
+        }
+        return clientsSearchedObs;
+    }
+
     /*
     Utilities
      */
@@ -114,5 +129,20 @@ public class Model {
 
             clientsObs.add(client);
         }
+    }
+
+    public CheckingAccount getCheckingAccountByOwner(String payeeAddress) {
+        return DatabaseManager.getCheckingAccountByOwner(payeeAddress);
+    }
+    public SavingAccount getSavingAccountByOwner(String payeeAddress) {
+        return DatabaseManager.getSavingAccountByOwner(payeeAddress);
+    }
+
+    public int depositSavingAccount(String payeeAddress, BigDecimal amount) {
+       return DatabaseManager.updateSavingBalance(payeeAddress, amount);
+    }
+
+    public int depositCheckingAccount(String payeeAddress, BigDecimal amount) {
+        return DatabaseManager.updateCheckingBalance(payeeAddress, amount);
     }
 }

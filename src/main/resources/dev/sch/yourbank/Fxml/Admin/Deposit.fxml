@@ -11,7 +11,7 @@
 <?import org.kordamp.ikonli.javafx.FontIcon?>
 
 <AnchorPane prefHeight="600.0" prefWidth="900.0" stylesheets="@../../Styles/admin-deposit.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="dev.sch.yourbank.Controllers.Admin.DepositController">
-    <VBox alignment="CENTER" spacing="30.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+    <VBox alignment="CENTER" spacing="30.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
         <padding>
             <Insets top="50.0" />
         </padding>
@@ -23,22 +23,29 @@
                 <graphic>
                     <HBox alignment="CENTER" spacing="8">
                         <FontIcon iconLiteral="fas-search" iconSize="16" styleClass="button-icon" />
-                        <Label styleClass="button-text" text="Search" />
+                        <Label styleClass="button-text" text="Check" />
                     </HBox>
                 </graphic>
             </Button>
         </HBox>
 
-        <VBox fx:id="resultContainer" prefHeight="108.0" prefWidth="900.0" styleClass="result-container">
+        <VBox fx:id="resultContainer" prefHeight="150.0" prefWidth="900.0" styleClass="result-container">
          <children>
-            <ListView prefHeight="82.0" prefWidth="857.0" />
+            <ListView fx:id="resultListView" VBox.vgrow="ALWAYS" />
+             <Label fx:id="searchStatusLabel" styleClass="status-label" text="No search yet." />
          </children>
         </VBox>
 
         <VBox alignment="CENTER" spacing="15.0" styleClass="deposit-container">
             <Label styleClass="deposit-title" text="Deposit Section" />
             <Label styleClass="deposit-label" text="Amount:" />
-            <TextField fx:id="amountField" prefHeight="35.0" prefWidth="200.0" promptText="Enter Amount" styleClass="deposit-input" />
+            <HBox alignment="CENTER">
+                <padding>
+                    <Insets left="10" right="10" />
+                </padding>
+                <Label text="Rp " />
+                <TextField fx:id="amountField" prefHeight="35.0" promptText="Enter Amount" styleClass="deposit-input" HBox.hgrow="ALWAYS" />
+            </HBox>
             <Button fx:id="depositButton" styleClass="deposit-button">
                 <graphic>
                     <HBox alignment="CENTER" spacing="8">
@@ -47,6 +54,7 @@
                     </HBox>
                 </graphic>
             </Button>
+            <Label fx:id="depositStatusLabel" styleClass="status-label" text="Waiting for deposit..." visible="false" />
         </VBox>
     </VBox>
 </AnchorPane>
