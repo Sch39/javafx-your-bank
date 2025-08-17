@@ -3,6 +3,7 @@ package dev.sch.yourbank.Utils;
 import javafx.beans.binding.Bindings;
 import javafx.beans.binding.StringBinding;
 import javafx.beans.property.ObjectProperty;
+import javafx.beans.value.ObservableValue;
 
 import java.math.BigDecimal;
 import java.text.NumberFormat;
@@ -17,6 +18,16 @@ public class CurrencyFormatter {
                 return "Rp0,00";
 
             return rupiahFormat.format(balanceProperty.get());
+        }, balanceProperty);
+    }
+
+    public static StringBinding asRupiah(ObservableValue<BigDecimal> balanceProperty) {
+        return Bindings.createStringBinding(() -> {
+            BigDecimal value = balanceProperty.getValue();
+            if (value == null)
+                return "Rp0,00";
+
+            return rupiahFormat.format(value);
         }, balanceProperty);
     }
 }

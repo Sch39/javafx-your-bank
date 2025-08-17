@@ -4,6 +4,8 @@ import dev.sch.yourbank.Utils.BCryptUtil;
 import dev.sch.yourbank.Utils.DatabaseManager;
 import dev.sch.yourbank.Views.AccountType;
 import dev.sch.yourbank.Views.ViewFactory;
+import javafx.beans.property.ObjectProperty;
+import javafx.beans.property.SimpleObjectProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
@@ -23,12 +25,12 @@ public class Model {
     private boolean isAdminLoggedIn = false;
 
 //    Client property
-    private Client client;
+    private ObjectProperty<Client> client;
     private boolean isClientLoggedIn = false;
 
     public Model() {
         this.viewFactory = new  ViewFactory();
-        this.client = new Client();
+        this.client = new SimpleObjectProperty<>();
     }
 
     public static synchronized Model getInstance() {
@@ -59,23 +61,27 @@ public class Model {
     }
 
     public Client getClient() {
+        return client.get();
+    }
+
+    public ObjectProperty<Client> clientProperty() {
         return client;
     }
 
     public void loginClient(String username, String password) {
         CheckingAccount checkingAccount;
         SavingAccount savingAccount;
-        client = DatabaseManager.getClient(username);
-        if (client != null
-        && BCryptUtil.checkPassword(password, client.passwordProperty().get())) {
-            client.savingAccountProperty().set(DatabaseManager.getSavingAccountByOwner(client.payeeAddressProperty().get()));
-            client.checkingAccountProperty().set(DatabaseManager.getCheckingAccountByOwner(client.payeeAddressProperty().get()));
+        client.set(DatabaseManager.getClient(username));
+        if (client.get() != null
+        && BCryptUtil.checkPassword(password, client.get().passwordProperty().get())) {
+            client.get().savingAccountProperty().set(DatabaseManager.getSavingAccountByOwner(client.get().payeeAddressProperty().get()));
+            client.get().checkingAccountProperty().set(DatabaseManager.getCheckingAccountByOwner(client.get().payeeAddressProperty().get()));
             isClientLoggedIn = true;
         }
     }
 
     public void clearClientLoginSession() {
-        client = null;
+        client.set(null);
         isClientLoggedIn = false;
     }
     /*

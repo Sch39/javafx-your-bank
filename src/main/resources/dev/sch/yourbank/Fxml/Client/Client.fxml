@@ -13,7 +13,7 @@
 
     <center>
         <ScrollPane fx:id="clientCenterContainer" fitToWidth="true" fitToHeight="true">
-            <fx:include source="Dashboard.fxml" />
+<!--            <fx:include source="Dashboard.fxml" />-->
         </ScrollPane>
     </center>
 </BorderPane>
