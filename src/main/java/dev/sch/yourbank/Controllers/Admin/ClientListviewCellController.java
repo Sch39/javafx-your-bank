@@ -30,7 +30,7 @@ public class ClientListviewCellController implements Initializable {
         lNameLbl.textProperty().bind(client.lNameProperty());
         pAddressLbl.textProperty().bind(client.payeeAddressProperty());
         chAccLbl.textProperty().bind(CurrencyFormatter.asRupiah(client.checkingAccountProperty().get().balanceProperty()));
-        svAccLbl.textProperty().bind(CurrencyFormatter.asRupiah(client.checkingAccountProperty().get().balanceProperty()));
+        svAccLbl.textProperty().bind(CurrencyFormatter.asRupiah(client.savingAccountProperty().get().balanceProperty()));
         dateLbl.textProperty().bind(client.dateCreatedProperty().asString());
     }
 }

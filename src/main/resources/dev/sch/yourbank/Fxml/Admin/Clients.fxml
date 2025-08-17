@@ -23,14 +23,18 @@
         <VBox spacing="0">
             <!-- HEADER -->
             <HBox alignment="CENTER_LEFT" spacing="20" styleClass="header-row">
+                <padding>
+                    <Insets left="10" right="10" />
+                </padding>
                 <FontIcon iconLiteral="fas-user" iconSize="16" styleClass="header-icon"/>
                 <Label text="First Name" prefWidth="100"/>
                 <Label text="Last Name" prefWidth="100"/>
                 <Label text="Payee Address" prefWidth="150"/>
+                <Pane HBox.hgrow="ALWAYS"/>
                 <Label text="Checking Acc." prefWidth="120"/>
                 <Label text="Savings Acc." prefWidth="120"/>
-                <Label text="Balance" prefWidth="150"/>
                 <Label text="Date" prefWidth="120"/>
+                <Label text="Action"/>
             </HBox>
 
             <!-- LIST -->
