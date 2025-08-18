@@ -10,8 +10,11 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.*;
 import javafx.scene.text.Text;
 
+import java.math.BigDecimal;
 import java.net.URL;
+import java.text.NumberFormat;
 import java.time.LocalDate;
+import java.util.Locale;
 import java.util.ResourceBundle;
 
 public class DashboardController implements Initializable {
@@ -31,6 +34,8 @@ public class DashboardController implements Initializable {
     public Label payeeAddressState;
     public Label amountState;
     public Label sendMoneyState;
+
+    private static final NumberFormat rupiahFormat = NumberFormat.getCurrencyInstance(Locale.of("id", "ID"));
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -72,6 +77,34 @@ public class DashboardController implements Initializable {
 
         RupiahFieldUtil.setRupiahFormat(amountField);
         sendMoneyButton.setOnAction(event -> onSendMoney());
+
+        BigDecimal[] summary = getSummary(Model.getInstance().clientProperty().get().payeeAddressProperty().get());
+        incomeLabel.setText("+ " + rupiahFormat.format(summary[0]));
+        expensesLabel.setText("- " + rupiahFormat.format(summary[1]));
+
+        Model.getInstance()
+                .clientProperty()
+                .addListener((observable, oldValue, newValue) -> {
+                    if (newValue != null) {
+                        BigDecimal[] summaryResult = getSummary(newValue.payeeAddressProperty().get());
+                        incomeLabel.setText("+ " + rupiahFormat.format(summaryResult[0]));
+                        expensesLabel.setText("- " + rupiahFormat.format(summaryResult[1]));
+                    }
+                });
+    }
+
+    private BigDecimal[] getSummary(String currentPayeeAddress) {
+        BigDecimal income = BigDecimal.ZERO;
+        BigDecimal expenses = BigDecimal.ZERO;
+        for (Transaction transaction : Model.getInstance().getAllTransactions()) {
+            if (transaction.getSenderProperty().get().equals(currentPayeeAddress)) {
+               expenses = expenses.add(transaction.getAmountProperty().getValue());
+            }else {
+                income = income.add(transaction.getAmountProperty().get());
+            }
+        }
+
+        return new BigDecimal[]{income,expenses};
     }
 
     public void onSendMoney(){
