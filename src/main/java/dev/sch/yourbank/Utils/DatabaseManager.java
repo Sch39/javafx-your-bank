@@ -5,6 +5,7 @@ import dev.sch.yourbank.Models.*;
 import java.math.BigDecimal;
 import java.sql.*;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -214,7 +215,7 @@ public class DatabaseManager {
         String query = """
                 SELECT * FROM Transactions
                 WHERE Sender = ? OR Receiver = ?
-                ORDER BY DATE(Date) DESC
+                ORDER BY Date DESC
                 LIMIT ?;
                 """;
         try(PreparedStatement ps = getConnection().prepareStatement(query)){
@@ -227,7 +228,7 @@ public class DatabaseManager {
                             resultSet.getString("Sender"),
                             resultSet.getString("Receiver"),
                             resultSet.getBigDecimal("Amount"),
-                            LocalDate.parse(resultSet.getString("Date")),
+                            LocalDateTime.parse(resultSet.getString("Date")),
                             resultSet.getString("Message")
                     );
                     transactions.add(transaction);
@@ -308,7 +309,7 @@ public class DatabaseManager {
                 ps.setString(1, senderPayee);
                 ps.setString(2, receiverPayee);
                 ps.setBigDecimal(3, amount);
-                ps.setString(4, LocalDate.now().toString());
+                ps.setString(4, LocalDateTime.now().toString());
                 ps.setString(5, message);
                 ps.executeUpdate();
             }

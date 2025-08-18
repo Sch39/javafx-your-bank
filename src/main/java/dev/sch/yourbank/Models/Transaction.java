@@ -4,15 +4,16 @@ import javafx.beans.property.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 public class Transaction {
     private final StringProperty sender;
     private final StringProperty receiver;
     private final ObjectProperty<BigDecimal> amount;
-    private final ObjectProperty<LocalDate> date;
+    private final ObjectProperty<LocalDateTime> date;
     private final StringProperty message;
 
-    public Transaction(String sender, String receiver, BigDecimal amount, LocalDate date, String message) {
+    public Transaction(String sender, String receiver, BigDecimal amount, LocalDateTime date, String message) {
         this.sender =  new SimpleStringProperty(this, "sender", sender);
         this.receiver = new SimpleStringProperty(this, "receiver", receiver);
         this.amount = new SimpleObjectProperty<>(this, "amount", amount);
@@ -29,7 +30,7 @@ public class Transaction {
     public ObjectProperty<BigDecimal> getAmountProperty() {
         return amount;
     }
-    public ObjectProperty<LocalDate> getDateProperty() {
+    public ObjectProperty<LocalDateTime> getDateProperty() {
         return date;
     }
     public StringProperty getMessageProperty() {

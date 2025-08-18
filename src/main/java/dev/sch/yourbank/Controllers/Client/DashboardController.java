@@ -87,6 +87,13 @@ public class DashboardController implements Initializable {
             UIHelpers.showStatusWithDelay(amountState, "Should greater than 0!", 1.5);
             return;
         }
+        String senderPayee = Model.getInstance().getClient().payeeAddressProperty().get();
+        String receiverPayee = payeeAddressField.getText();
+        if (senderPayee.equals(receiverPayee)) {
+            UIHelpers.showStatusWithDelay(payeeAddressState, "Can't same with sender payee address!", 1.5);
+
+            return;
+        }
 
         sendMoneyButton.setDisable(true);
 
@@ -94,8 +101,8 @@ public class DashboardController implements Initializable {
             @Override
             protected Model.TransferStatus call() throws Exception {
                 return Model.getInstance().transferMoney(
-                        Model.getInstance().getClient().payeeAddressProperty().get(),
-                        payeeAddressField.getText(),
+                        senderPayee,
+                        receiverPayee,
                         RupiahFieldUtil.getBigDecimalValue(amountField),
                         messageArea.getText()
                 );

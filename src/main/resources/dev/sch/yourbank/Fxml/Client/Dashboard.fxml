@@ -93,7 +93,7 @@
                     <Label visible="false" styleClass="label-danger" fx:id="payeeAddressState" />
                 </VBox>
                 <VBox>
-                    <Label styleClass="form-label" text="Amount" />
+                    <Label styleClass="form-label" text="Amount (Rp)" />
                     <TextField fx:id="amountField" styleClass="form-field" />
                     <Label styleClass="label-danger" visible="false" fx:id="amountState" />
                 </VBox>
