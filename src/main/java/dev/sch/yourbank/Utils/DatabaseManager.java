@@ -214,6 +214,7 @@ public class DatabaseManager {
         String query = """
                 SELECT * FROM Transactions
                 WHERE Sender = ? OR Receiver = ?
+                ORDER BY DATE(Date) DESC
                 LIMIT ?;
                 """;
         try(PreparedStatement ps = getConnection().prepareStatement(query)){
@@ -236,6 +237,99 @@ public class DatabaseManager {
             e.printStackTrace();
         }
         return  transactions;
+    }
+
+    public static Model.TransferStatus transferSavingsAccount(
+            String senderPayee,
+            String receiverPayee,
+            BigDecimal amount,
+            String message
+    ){
+        Connection conn = getConnection();
+        try{
+            conn.setAutoCommit(false);
+
+            Client receiverClient = getClient(receiverPayee);
+            if(receiverClient == null){
+                return Model.TransferStatus.RECEIVER_NOT_FOUND;
+            }
+//            get sender balance
+            BigDecimal senderBalance = BigDecimal.ZERO;
+            String selectQuery = """
+                    SELECT Balance
+                    FROM SavingsAccounts
+                    WHERE Owner = ?
+            """;
+            try(PreparedStatement ps = conn.prepareStatement(selectQuery)){
+                ps.setString(1, senderPayee);
+                try (ResultSet resultSet = ps.executeQuery()) {
+                    if (resultSet.next()) {
+                        senderBalance = resultSet.getBigDecimal("Balance");
+                    }else {
+                        throw new SQLException("Sender account not found!");
+                    }
+                }
+            }
+//            check sender balance enough for transfer
+            if (senderBalance.compareTo(amount) < 0) {
+                return Model.TransferStatus.INSUFFICIENT_FUNDS;
+            }
+
+//          reduce sender balance
+        String updateSenderQuery = """
+                UPDATE SavingsAccounts
+                SET Balance = Balance - ?
+                WHERE Owner = ?
+        """;
+            try(PreparedStatement ps = conn.prepareStatement(updateSenderQuery)){
+                ps.setBigDecimal(1, amount);
+                ps.setString(2, senderPayee);
+                ps.executeUpdate();
+            }
+
+//            add balance to receiver
+            String updateReceiverQuery = """
+                UPDATE SavingsAccounts
+                SET Balance = Balance + ?
+                WHERE Owner = ?
+            """;
+            try(PreparedStatement ps = conn.prepareStatement(updateReceiverQuery)){
+                ps.setBigDecimal(1, amount);
+                ps.setString(2, receiverPayee);
+                ps.executeUpdate();
+            }
+
+//            add transactions history
+            String createTransactionsQuery = """
+                INSERT INTO Transactions(Sender, Receiver, Amount, Date, Message)
+                VALUES(?, ?, ?, ?, ?);
+            """;
+            try(PreparedStatement ps = conn.prepareStatement(createTransactionsQuery)){
+                ps.setString(1, senderPayee);
+                ps.setString(2, receiverPayee);
+                ps.setBigDecimal(3, amount);
+                ps.setString(4, LocalDate.now().toString());
+                ps.setString(5, message);
+                ps.executeUpdate();
+            }
+
+            conn.commit();
+            return Model.TransferStatus.TRANSFER_SUCCESS;
+        }catch (SQLException e){
+            e.printStackTrace();
+            try {
+                conn.rollback();
+            }catch (SQLException ex) {
+                ex.printStackTrace();
+            }
+            return Model.TransferStatus.TRANSFER_FAILED;
+        }finally {
+            try {
+                conn.setAutoCommit(true);
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
+        }
     }
     /*
     Utils

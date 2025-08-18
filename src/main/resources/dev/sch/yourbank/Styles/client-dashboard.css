@@ -165,4 +165,12 @@
 }
 .send-money-button:hover {
     -fx-background-color: #0056b3;
+    -fx-cursor: hand;
+}
+
+.label-danger {
+    -fx-text-fill: red;
+}
+.label-success {
+    -fx-text-fill: #116e11;
 }

@@ -87,13 +87,20 @@
             <!-- Send Money Form -->
             <VBox prefWidth="250.0" spacing="10" styleClass="send-money-container">
                 <Text styleClass="section-title" text="Send Money" />
-                <Label styleClass="form-label" text="Payee's Address" />
-                <TextField fx:id="payeeAddressField" styleClass="form-field" />
-                <Label styleClass="form-label" text="Amount in XAF" />
-                <TextField fx:id="amountField" styleClass="form-field" />
+                <VBox>
+                    <Label styleClass="form-label" text="Payee's Address" />
+                    <TextField fx:id="payeeAddressField" styleClass="form-field" />
+                    <Label visible="false" styleClass="label-danger" fx:id="payeeAddressState" />
+                </VBox>
+                <VBox>
+                    <Label styleClass="form-label" text="Amount" />
+                    <TextField fx:id="amountField" styleClass="form-field" />
+                    <Label styleClass="label-danger" visible="false" fx:id="amountState" />
+                </VBox>
                 <Label styleClass="form-label" text="Message (optional)" />
                 <TextArea fx:id="messageArea" prefHeight="80.0" prefWidth="200.0" styleClass="form-field" VBox.vgrow="ALWAYS" />
                 <Button fx:id="sendMoneyButton" mnemonicParsing="false" styleClass="send-money-button" text="Send Money" />
+                <Label visible="false" fx:id="sendMoneyState" />
             </VBox>
         </HBox>
     </children>

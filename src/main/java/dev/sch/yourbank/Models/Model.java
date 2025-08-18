@@ -77,6 +77,17 @@ public class Model {
         return client;
     }
 
+    public void refreshClientData() {
+        Client oldClient = getClient();
+        if (oldClient != null) {
+            client.set(DatabaseManager.getClient(oldClient.payeeAddressProperty().get()));
+            if (client.get() != null) {
+                client.get().savingAccountProperty().set(DatabaseManager.getSavingAccountByOwner(client.get().payeeAddressProperty().get()));
+                client.get().checkingAccountProperty().set(DatabaseManager.getCheckingAccountByOwner(client.get().payeeAddressProperty().get()));
+            }
+        }
+    }
+
     public void loginClient(String username, String password) {
         CheckingAccount checkingAccount;
         SavingAccount savingAccount;
@@ -111,6 +122,10 @@ public class Model {
     }
     public ObservableList<Transaction> getAllTransactions() {
         return allTransactions;
+    }
+
+    public TransferStatus transferMoney(String from, String to, BigDecimal amount, String message) {
+        return DatabaseManager.transferSavingsAccount(from, to, amount, message);
     }
     /*
     admin method
@@ -178,5 +193,12 @@ public class Model {
 
     public int depositCheckingAccount(String payeeAddress, BigDecimal amount) {
         return DatabaseManager.updateCheckingBalance(payeeAddress, amount);
+    }
+
+    public enum TransferStatus {
+        TRANSFER_SUCCESS,
+        RECEIVER_NOT_FOUND,
+        INSUFFICIENT_FUNDS,
+        TRANSFER_FAILED,
     }
 }

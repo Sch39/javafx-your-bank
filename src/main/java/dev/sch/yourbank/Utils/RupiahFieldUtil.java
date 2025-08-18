@@ -3,6 +3,7 @@ package dev.sch.yourbank.Utils;
 import javafx.scene.control.TextField;
 import javafx.scene.control.TextFormatter;
 
+import java.math.BigDecimal;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.function.UnaryOperator;
@@ -72,5 +73,9 @@ public class RupiahFieldUtil {
         } catch (NumberFormatException e) {
             return 0;
         }
+    }
+
+    public static BigDecimal getBigDecimalValue(TextField textField){
+        return new BigDecimal(getNumericValue(textField));
     }
 }

@@ -2,9 +2,10 @@ package dev.sch.yourbank.Controllers.Client;
 
 import dev.sch.yourbank.Models.Model;
 import dev.sch.yourbank.Models.Transaction;
-import dev.sch.yourbank.Utils.CurrencyFormatter;
+import dev.sch.yourbank.Utils.*;
 import dev.sch.yourbank.Views.TransactionListviewCellFactory;
 import javafx.beans.binding.Bindings;
+import javafx.concurrent.Task;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
 import javafx.scene.text.Text;
@@ -27,6 +28,9 @@ public class DashboardController implements Initializable {
     public TextArea messageArea;
     public Button sendMoneyButton;
     public Text welcomeText;
+    public Label payeeAddressState;
+    public Label amountState;
+    public Label sendMoneyState;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -65,6 +69,87 @@ public class DashboardController implements Initializable {
 
         transactionListView.setItems(Model.getInstance().getLatestTransactions());
         transactionListView.setCellFactory(c->new TransactionListviewCellFactory());
+
+        RupiahFieldUtil.setRupiahFormat(amountField);
+        sendMoneyButton.setOnAction(event -> onSendMoney());
+    }
+
+    public void onSendMoney(){
+        if (!Validators.isNotEmpty(payeeAddressField.getText())) {
+            UIHelpers.showStatusWithDelay(payeeAddressState, "Can't empty!", 1.5);
+            return;
+        }
+        if (!Validators.isNotEmpty(amountField.getText())) {
+            UIHelpers.showStatusWithDelay(amountState, "Can't empty!", 1.5);
+            return;
+        }
+        if (!Validators.isGreaterThanZero(RupiahFieldUtil.getBigDecimalValue(amountField))){
+            UIHelpers.showStatusWithDelay(amountState, "Should greater than 0!", 1.5);
+            return;
+        }
+
+        sendMoneyButton.setDisable(true);
+
+        Task<Model.TransferStatus> task = new Task<>() {
+            @Override
+            protected Model.TransferStatus call() throws Exception {
+                return Model.getInstance().transferMoney(
+                        Model.getInstance().getClient().payeeAddressProperty().get(),
+                        payeeAddressField.getText(),
+                        RupiahFieldUtil.getBigDecimalValue(amountField),
+                        messageArea.getText()
+                );
+            }
+        };
+
+        task.setOnSucceeded(event -> {
+            System.out.println("task value: " + task.getValue());
+            switch (task.getValue()) {
+                case TRANSFER_SUCCESS:{
+                    sendMoneyState.getStyleClass().clear();
+                    sendMoneyState.getStyleClass().add("label-success");
+                    UIHelpers.showStatusWithDelay(sendMoneyState, "Success!", 1.5);
+
+                    Model.getInstance()
+                                    .refreshClientData();
+                    payeeAddressField.clear();
+                    amountField.clear();
+                    messageArea.clear();
+                    break;
+                }
+                case RECEIVER_NOT_FOUND:{
+                    sendMoneyState.getStyleClass().clear();
+                    sendMoneyState.getStyleClass().add("label-danger");
+                    UIHelpers.showStatusWithDelay(sendMoneyState, "Receiver payee address not found!", 1.5);
+                    break;
+                }
+                case INSUFFICIENT_FUNDS:{
+                    sendMoneyState.getStyleClass().clear();
+                    sendMoneyState.getStyleClass().add("label-danger");
+                    UIHelpers.showStatusWithDelay(sendMoneyState, "Balance not enough to send money!", 1.5);
+                    break;
+                }
+                default:{
+                    sendMoneyState.getStyleClass().clear();
+                    sendMoneyState.getStyleClass().add("label-danger");
+                    UIHelpers.showStatusWithDelay(sendMoneyState, "Transfer failed!", 1.5);
+                    break;
+                }
+            }
+
+            sendMoneyButton.setDisable(false);
+        });
+
+        task.setOnFailed(event -> {
+            Throwable ex = task.getException();
+            sendMoneyState.getStyleClass().clear();
+            sendMoneyState.getStyleClass().add("label-danger");
+            UIHelpers.showStatusWithDelay(sendMoneyState, "Error found: "+ex.getMessage(), 1.5);
+            ex.printStackTrace();
+            sendMoneyButton.setDisable(false);
+        });
+
+        AppExecutors.getDBExecutor().execute(task);
     }
 
 }
