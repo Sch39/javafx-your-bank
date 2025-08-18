@@ -1,7 +1,9 @@
 package dev.sch.yourbank.Controllers.Client;
 
 import dev.sch.yourbank.Models.Model;
+import dev.sch.yourbank.Models.Transaction;
 import dev.sch.yourbank.Utils.CurrencyFormatter;
+import dev.sch.yourbank.Views.TransactionListviewCellFactory;
 import javafx.beans.binding.Bindings;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
@@ -19,7 +21,7 @@ public class DashboardController implements Initializable {
     public Label savingsBalance;
     public Label incomeLabel;
     public Label expensesLabel;
-    public ListView<?> transactionListView;
+    public ListView<Transaction> transactionListView;
     public TextField payeeAddressField;
     public TextField amountField;
     public TextArea messageArea;
@@ -60,6 +62,9 @@ public class DashboardController implements Initializable {
                         Bindings.selectString(Model.getInstance().clientProperty(), "fName")
                 )
         );
+
+        transactionListView.setItems(Model.getInstance().getLatestTransactions());
+        transactionListView.setCellFactory(c->new TransactionListviewCellFactory());
     }
 
 }

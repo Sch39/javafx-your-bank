@@ -1,9 +1,6 @@
 package dev.sch.yourbank.Utils;
 
-import dev.sch.yourbank.Models.Admin;
-import dev.sch.yourbank.Models.CheckingAccount;
-import dev.sch.yourbank.Models.Client;
-import dev.sch.yourbank.Models.SavingAccount;
+import dev.sch.yourbank.Models.*;
 
 import java.math.BigDecimal;
 import java.sql.*;
@@ -210,6 +207,35 @@ public class DatabaseManager {
             e.printStackTrace();
         }
         return clients;
+    }
+
+    public static List<Transaction> getTransactions(String payeeAddress, int limit) {
+        List<Transaction> transactions = new ArrayList<>();
+        String query = """
+                SELECT * FROM Transactions
+                WHERE Sender = ? OR Receiver = ?
+                LIMIT ?;
+                """;
+        try(PreparedStatement ps = getConnection().prepareStatement(query)){
+            ps.setString(1, payeeAddress);
+            ps.setString(2, payeeAddress);
+            ps.setInt(3, limit);
+            try (ResultSet resultSet = ps.executeQuery()) {
+                while (resultSet.next()) {
+                    Transaction transaction = new Transaction(
+                            resultSet.getString("Sender"),
+                            resultSet.getString("Receiver"),
+                            resultSet.getBigDecimal("Amount"),
+                            LocalDate.parse(resultSet.getString("Date")),
+                            resultSet.getString("Message")
+                    );
+                    transactions.add(transaction);
+                }
+            }
+        }catch (SQLException e){
+            e.printStackTrace();
+        }
+        return  transactions;
     }
     /*
     Utils

@@ -19,6 +19,7 @@ public class Model {
 
     private final ObservableList<Client> clientsObs = FXCollections.observableArrayList();
     private final ObservableList<Client> clientsSearchedObs = FXCollections.observableArrayList();
+    private final ObservableList<Transaction> latestTransactions = FXCollections.observableArrayList();
 
 //    Admin property
     private Admin admin;
@@ -31,6 +32,12 @@ public class Model {
     public Model() {
         this.viewFactory = new  ViewFactory();
         this.client = new SimpleObjectProperty<>();
+
+        client.addListener((obs, oldClient, newClient) -> {
+            if (newClient != null) {
+                updateLatestTransactions(newClient.payeeAddressProperty().get());
+            }
+        });
     }
 
     public static synchronized Model getInstance() {
@@ -83,6 +90,16 @@ public class Model {
     public void clearClientLoginSession() {
         client.set(null);
         isClientLoggedIn = false;
+    }
+
+    public ObservableList<Transaction> getLatestTransactions() {
+        return latestTransactions;
+    }
+    private void updateLatestTransactions(String payeeAddress) {
+        latestTransactions.clear();
+        latestTransactions.addAll(
+                DatabaseManager.getTransactions(payeeAddress, 5)
+        );
     }
     /*
     admin method

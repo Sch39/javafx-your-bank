@@ -9,7 +9,7 @@
 <?import javafx.scene.text.Font?>
 <?import org.kordamp.ikonli.javafx.FontIcon?>
 
-<AnchorPane prefHeight="60.0" prefWidth="870.0" styleClass="transaction-cell,credit" stylesheets="@../../Styles/client-transaction-listview-cell.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="dev.sch.yourbank.Controllers.Client.TransactionListviewCellController">
+<AnchorPane fx:id="transactionCell" prefHeight="60.0" prefWidth="870.0" styleClass="transaction-cell" stylesheets="@../../Styles/client-transaction-listview-cell.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
 
     <HBox alignment="CENTER_LEFT" spacing="16" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
         <padding>
@@ -17,7 +17,7 @@
         </padding>
 
         <VBox alignment="CENTER">
-            <FontIcon fx:id="transactionIcon" iconLiteral="fas-arrow-left" styleClass="transaction-icon" />
+            <FontIcon fx:id="transactionIcon" iconLiteral="fas-arrow-up" styleClass="transaction-icon" />
         </VBox>
 
         <Label fx:id="dateLabel" styleClass="transaction-date" text="2022-06-08" />
