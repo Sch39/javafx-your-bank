@@ -20,6 +20,7 @@ public class Model {
     private final ObservableList<Client> clientsObs = FXCollections.observableArrayList();
     private final ObservableList<Client> clientsSearchedObs = FXCollections.observableArrayList();
     private final ObservableList<Transaction> latestTransactions = FXCollections.observableArrayList();
+    private final ObservableList<Transaction> allTransactions = FXCollections.observableArrayList();
 
 //    Admin property
     private Admin admin;
@@ -36,6 +37,7 @@ public class Model {
         client.addListener((obs, oldClient, newClient) -> {
             if (newClient != null) {
                 updateLatestTransactions(newClient.payeeAddressProperty().get());
+                updateAllTransactions(newClient.payeeAddressProperty().get());
             }
         });
     }
@@ -100,6 +102,15 @@ public class Model {
         latestTransactions.addAll(
                 DatabaseManager.getTransactions(payeeAddress, 5)
         );
+    }
+    private void updateAllTransactions(String payeeAddress) {
+        allTransactions.clear();
+        allTransactions.addAll(
+                DatabaseManager.getTransactions(payeeAddress, -1)
+        );
+    }
+    public ObservableList<Transaction> getAllTransactions() {
+        return allTransactions;
     }
     /*
     admin method
